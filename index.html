@@ -192,6 +192,30 @@
             box-shadow: 0 14px 28px -8px rgba(46, 53, 59, 0.14), 0 0 0 1px rgba(224, 151, 120, 0.25);
         }
 
+        .country-pill {
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            color: #36454F;
+            transition: all 0.2s ease;
+        }
+        .country-pill:hover {
+            background: rgba(224, 151, 120, 0.16);
+            border-color: rgba(224, 151, 120, 0.6);
+            color: #2E353B;
+        }
+        .country-pill.active {
+            background: linear-gradient(135deg, #E09778 0%, #d48260 100%);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.45);
+            box-shadow: 0 6px 16px -4px rgba(224, 151, 120, 0.65);
+        }
+
+        .rank-card-active {
+            background: rgba(255, 255, 255, 0.94) !important;
+            border-color: #E09778 !important;
+            box-shadow: 0 10px 24px -8px rgba(224, 151, 120, 0.45), 0 0 0 2px rgba(224, 151, 120, 0.28) !important;
+        }
+
         .btn-coral {
             background: linear-gradient(135deg, #E09778 0%, #d48260 100%);
             color: #FFFFFF;
@@ -238,7 +262,7 @@
 
         /* Autocomplete dropdown */
         .dropdown-glass {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.9);
@@ -279,11 +303,8 @@
             <div class="flex items-center gap-4">
                 <div class="bg-[#2E353B]/90 border border-white/15 rounded-2xl px-3.5 py-2 shadow-inner flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 88" class="h-10 w-auto block" role="img" aria-label="RS ECONOMICS">
-                        <!-- Bold geometric lowercase 'r' tightly sweeping into 's' -->
                         <path fill="#FFFFFF" d="M 8 18 H 32 V 30 C 37 20 47 16 61 16 L 61 32 C 47 32 35 37 32 49 V 76 H 8 Z"/>
-                        <!-- Thin curved cutout implied by tight pairing with 's' -->
                         <path fill="#FFFFFF" d="M 103 28 C 96 22 87 20 79 22 C 72 24 68 27 68 31 C 68 36 74 38 87 40 C 103 43 114 48 114 61 C 114 73 102 80 83 80 C 68 80 56 76 47 68 L 57 54 C 65 60 74 63 83 63 C 90 63 94 61 94 57 C 94 53 89 51 77 49 C 61 46 49 41 49 28 C 49 16 61 8 81 8 C 94 8 106 11 114 17 Z"/>
-                        <!-- Vertical 'economics' text rotated -90deg immediately right of 's' -->
                         <g transform="translate(134, 76) rotate(-90)">
                             <text x="0" y="0" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">economics</text>
                         </g>
@@ -318,66 +339,163 @@
     <!-- Main Workspace -->
     <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 flex-grow">
 
+        <!-- JSON Loading Warning (hidden unless fetch fails e.g. file://) -->
+        <div id="dbErrorBanner" class="hidden glass-card border border-amber-400/70 bg-amber-50/90 p-4 text-xs text-amber-950 flex items-start gap-3">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+            <div>
+                <strong>No se pudo cargar <code>data/exportaciones.json</code>.</strong>
+                Si estás abriendo el archivo localmente con doble clic (<code>file://</code>), inicia un servidor local (<code>python3 -m http.server</code>) o ábrelo desde GitHub Pages.
+            </div>
+        </div>
+
         <!-- ==================== TAB 1: PANEL & ARANCEL 2022 ==================== -->
         <div id="tab-hub" class="space-y-6">
 
-            <!-- Product & Tariff Search Card -->
+            <!-- PASO 1: SELECCIÓN DE PAÍS DESTINO (ANTES DEL PRODUCTO) -->
+            <section class="glass-card p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rs-coral text-white">Paso 1</span>
+                            <span id="dbStatusBadge" class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rs-slate/10 text-rs-slate">
+                                Cargando base JSON...
+                            </span>
+                        </div>
+                        <h2 class="text-base sm:text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </span>
+                            Selecciona el País Destino
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Elige primero el mercado destino para revisar su acuerdo comercial (TLC), regulador sanitario y <strong>qué productos peruanos se exportan más hacia allí</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Full Country Selector -->
+                    <div class="w-full lg:w-72 shrink-0">
+                        <label for="selectPais" class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">
+                            Mercado Objetivo (<span id="lblCountPaises">16</span> países)
+                        </label>
+                        <select id="selectPais" onchange="onCountrySelected(this.value)" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-bold text-rs-anthracite cursor-pointer"></select>
+                    </div>
+                </div>
+
+                <!-- Quick Top Country Pills -->
+                <div id="quickCountryPills" class="flex flex-wrap gap-2 mb-5"></div>
+
+                <!-- Country Profile Strip -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+                    <div class="glass-secondary p-3.5">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-rs-slate/65">Acuerdo Comercial / TLC</span>
+                        <span id="lblPaisTLC" class="block text-xs font-bold text-rs-anthracite mt-1 leading-snug">—</span>
+                    </div>
+                    <div class="glass-secondary p-3.5">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-rs-slate/65">Arancel Preferencial Ref.</span>
+                        <span id="lblPaisArancel" class="block text-xs font-bold text-rs-coralDark mt-1 leading-snug">—</span>
+                    </div>
+                    <div class="glass-secondary p-3.5">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-rs-slate/65">Entidad Sanitaria / Control</span>
+                        <span id="lblPaisRegulador" class="block text-xs font-bold text-rs-anthracite mt-1 leading-snug">—</span>
+                    </div>
+                    <div class="glass-secondary p-3.5">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-rs-slate/65">Logística / Puerto Clave</span>
+                        <span id="lblPaisPuerto" class="block text-xs font-semibold text-rs-slate mt-1 leading-snug">—</span>
+                    </div>
+                </div>
+
+                <!-- Top Products Exported from Peru to Selected Country -->
+                <div class="pt-4 border-t border-white/70">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+                        <div>
+                            <h3 class="text-sm font-display font-bold text-rs-anthracite flex items-center gap-2">
+                                <i class="fa-solid fa-ranking-star text-rs-coral"></i>
+                                Productos que más exporta Perú a <span id="lblTopProdPais" class="text-rs-coralDark">EE. UU.</span>
+                            </h3>
+                            <p class="text-[11px] text-rs-slate/75 mt-0.5">
+                                Haz clic en cualquier producto para seleccionarlo en el Paso 2 y ver su ficha arancelaria completa.
+                            </p>
+                        </div>
+                        <button id="btnToggleAllCountryProds" onclick="toggleShowAllCountryProducts()" class="hidden text-xs font-semibold text-rs-slate hover:text-rs-coralDark bg-white/75 border border-white/90 px-3 py-1.5 rounded-full transition cursor-pointer self-start sm:self-auto">
+                            Ver todos
+                        </button>
+                    </div>
+                    <div id="countryTopProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+                </div>
+            </section>
+
+            <!-- PASO 2: BUSCADOR DE PRODUCTO & ARANCEL 2022 -->
             <section class="glass-card p-5 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
                     <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rs-anthracite text-white">Paso 2</span>
+                            <span class="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-rs-coral/15 text-rs-coralDark">
+                                D.S. N° 404-2021-EF · 49 subpartidas
+                            </span>
+                        </div>
                         <h2 class="text-base sm:text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center shrink-0">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                             </span>
-                            Buscador del Arancel de Aduanas del Perú 2022
+                            Elige el Producto · Arancel de Aduanas del Perú 2022
                         </h2>
                         <p class="text-xs text-rs-slate/80 mt-1">
-                            Base de <strong>47 subpartidas agroexportadoras reales</strong> (D.S. N° 404-2021-EF). Busca por nombre o código para autocompletar todo el panel.
+                            Busca cualquier producto por nombre o código SPN. Las partidas destacadas con <strong class="text-rs-coralDark">★</strong> tienen a <strong id="lblSearchHintPais">EE. UU.</strong> en su Top 5 de destinos.
                         </p>
                     </div>
                     <!-- Quick Pills -->
                     <div class="flex flex-wrap gap-1.5">
-                        <button onclick="selectPartidaByCode('0810905000', 'España')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                        <button onclick="applyTariffItem('0810905000')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
                             Aguaymanto
                         </button>
-                        <button onclick="selectPartidaByCode('0804400000', 'Países Bajos')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                        <button onclick="applyTariffItem('0804400000')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
                             Palta Hass
                         </button>
-                        <button onclick="selectPartidaByCode('0810400000', 'EE. UU.')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                        <button onclick="applyTariffItem('0810400000')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
                             Arándano
                         </button>
-                        <button onclick="selectPartidaByCode('0811909100', 'Canadá')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
-                            Mango Congelado
+                        <button onclick="applyTariffItem('0806100000')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Uva Fresca
                         </button>
-                        <button onclick="selectPartidaByCode('0901119000', 'EE. UU.')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                        <button onclick="applyTariffItem('0901119000')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
                             Café
+                        </button>
+                        <button onclick="applyTariffItem('1801001900')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Cacao
                         </button>
                     </div>
                 </div>
 
-                <!-- Search Autocomplete Bar -->
-                <div class="relative mb-5">
-                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-rs-slate/50 text-sm"></i>
-                    <input type="text" id="tariffSearch" autocomplete="off"
-                        placeholder="Escribe un producto o partida (ej. aguaymanto, 0804, quinua, cacao, espárrago, lúcuma, paprika...)"
-                        oninput="filterTariffDropdown()" onfocus="filterTariffDropdown()"
-                        class="glass-input w-full rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-rs-anthracite placeholder:text-rs-slate/50">
-                    <div id="tariffDropdown" class="dropdown-glass hidden absolute left-0 right-0 mt-2 rounded-2xl max-h-64 overflow-y-auto z-30 divide-y divide-rs-slate/10"></div>
+                <!-- Search Autocomplete Bar + Filter Toggle -->
+                <div class="flex flex-col sm:flex-row gap-3 mb-5">
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-search absolute left-4 top-3.5 text-rs-slate/50 text-sm"></i>
+                        <input type="text" id="tariffSearch" autocomplete="off"
+                            placeholder="Escribe un producto o partida (ej. aguaymanto, 0804, quinua, cacao, espárrago, lúcuma, paprika...)"
+                            oninput="filterTariffDropdown()" onfocus="filterTariffDropdown()"
+                            class="glass-input w-full rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-rs-anthracite placeholder:text-rs-slate/50">
+                        <div id="tariffDropdown" class="dropdown-glass hidden absolute left-0 right-0 mt-2 rounded-2xl max-h-72 overflow-y-auto z-30 divide-y divide-rs-slate/10"></div>
+                    </div>
+                    <label class="glass-secondary px-4 py-2.5 flex items-center gap-2.5 text-xs font-semibold text-rs-anthracite cursor-pointer shrink-0 select-none">
+                        <input type="checkbox" id="chkOnlyCountryTop" onchange="filterTariffDropdown()" class="w-4 h-4 accent-[#E09778] rounded cursor-pointer">
+                        <span>Solo Top de <strong id="lblChkPais" class="text-rs-coralDark">EE. UU.</strong></span>
+                    </label>
                 </div>
 
                 <!-- Active Product Parameters -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="lg:col-span-2">
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">Producto Seleccionado</label>
-                        <input type="text" id="inputProducto" value="Uchuvas (aguaymanto, uvillas) (Physalis peruviana) frescas" oninput="updateDashboard()"
+                        <input type="text" id="inputProducto" value="Arándanos rojos, mirtilos y demás frutos del género Vaccinium" oninput="updateDashboard()"
                             class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rs-anthracite">
                     </div>
                     <div>
                         <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">SPN (10 dígitos)</label>
                         <div class="relative">
-                            <input type="text" id="inputPartida" value="0810905000" maxlength="10" oninput="sanitizePartida(); updateDashboard();"
+                            <input type="text" id="inputPartida" value="0810400000" maxlength="10" oninput="sanitizePartida(); updateDashboard();"
                                 class="glass-input w-full rounded-xl pl-3 pr-14 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
-                            <span id="badgeSA" class="absolute right-2 top-2 text-[10px] font-bold bg-rs-slate text-white px-1.5 py-1 rounded-lg">081090</span>
+                            <span id="badgeSA" class="absolute right-2 top-2 text-[10px] font-bold bg-rs-slate text-white px-1.5 py-1 rounded-lg">081040</span>
                         </div>
                     </div>
                     <div>
@@ -385,15 +503,6 @@
                         <select id="selectTipo" onchange="updateDashboard()" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-rs-anthracite cursor-pointer">
                             <option value="Fresco" selected>Agro Fresco</option>
                             <option value="Valor Agregado">Valor Agregado</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">País Destino</label>
-                        <select id="selectPais" onchange="updateDashboard()" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-rs-anthracite cursor-pointer">
-                            <option value="España" selected>🇪🇸 España (UE)</option>
-                            <option value="Países Bajos">🇳🇱 Países Bajos (UE)</option>
-                            <option value="EE. UU.">🇺🇸 Estados Unidos</option>
-                            <option value="Canadá">🇨🇦 Canadá</option>
                         </select>
                     </div>
                 </div>
@@ -404,14 +513,46 @@
                         Ad Valorem Perú (A/V): <strong id="lblAV" class="text-rs-coralDark">6%</strong>
                     </span>
                     <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
-                        Subpartida SA (6 díg.): <strong id="lblHS6" class="font-mono text-rs-slate">081090</strong>
+                        Subpartida SA (6 díg.): <strong id="lblHS6" class="font-mono text-rs-slate">081040</strong>
                     </span>
                     <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
                         Capítulo: <strong id="lblCap" class="text-rs-slate">Cap. 08</strong>
                     </span>
+                    <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
+                        FOB Perú Ref. 2024: <strong id="lblFobTotal" class="text-rs-coralDark">—</strong>
+                    </span>
                     <button onclick="copyPartida()" class="ml-auto text-xs font-semibold text-rs-slate hover:text-rs-coralDark bg-white/70 border border-white/90 px-3 py-1.5 rounded-full transition cursor-pointer">
                         <i class="fa-regular fa-copy mr-1"></i> Copiar SPN
                     </button>
+                </div>
+            </section>
+
+            <!-- IDENTIFICADOR: ¿A DÓNDE SE EXPORTA MÁS ESTA PARTIDA? -->
+            <section class="glass-card p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </span>
+                            Identificador: ¿A dónde se exporta más?
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Principales mercados destino para <strong id="lblDestProdNombre" class="text-rs-anthracite">—</strong> (<span id="lblDestProdSPN" class="font-mono">—</span>). Haz clic en cualquier país para cambiar tu destino activo.
+                        </p>
+                    </div>
+                    <!-- Country Match Diagnostic Pill -->
+                    <div id="countryMatchBanner" class="flex flex-wrap items-center gap-2"></div>
+                </div>
+
+                <!-- Top 5 Destination Bars -->
+                <div id="topDestinationsContainer" class="space-y-3"></div>
+
+                <div class="mt-4 pt-3 border-t border-white/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] text-rs-slate/75">
+                    <span id="lblFuenteDatos">Fuente: Base JSON referencial (MIDAGRI / SUNAT / PromPerú 2024).</span>
+                    <a href="./data/exportaciones.json" target="_blank" rel="noopener noreferrer" class="font-semibold text-rs-coralDark hover:underline inline-flex items-center gap-1">
+                        <i class="fa-solid fa-database"></i> Ver archivo data/exportaciones.json
+                    </a>
                 </div>
             </section>
 
@@ -426,7 +567,7 @@
                                 Accesos Directos Dinámicos
                             </h2>
                             <p class="text-xs text-rs-slate/75 mt-0.5">
-                                Enlaces listos para <strong id="lblResumenPartida" class="font-mono text-rs-anthracite">0810905000</strong> hacia <strong id="lblResumenPais" class="text-rs-anthracite">España</strong>.
+                                Enlaces listos para <strong id="lblResumenPartida" class="font-mono text-rs-anthracite">0810400000</strong> hacia <strong id="lblResumenPais" class="text-rs-anthracite">EE. UU.</strong>.
                             </p>
                         </div>
                         <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rs-coral/15 text-rs-coralDark border border-rs-coral/30 self-start">
@@ -447,7 +588,7 @@
                                 </h3>
                                 <p class="text-xs text-rs-slate/75 mt-0.5">Aranceles, gravámenes y restricciones.</p>
                                 <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
-                                    SPN: <span class="js-spn10">0810905000</span>
+                                    SPN: <span class="js-spn10">0810400000</span>
                                 </span>
                             </div>
                         </a>
@@ -464,7 +605,7 @@
                                 </h3>
                                 <p class="text-xs text-rs-slate/75 mt-0.5">Ranking de mercados y exportadores.</p>
                                 <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
-                                    Partida: <span class="js-spn10">0810905000</span>
+                                    Partida: <span class="js-spn10">0810400000</span>
                                 </span>
                             </div>
                         </a>
@@ -481,24 +622,24 @@
                                 </h3>
                                 <p class="text-xs text-rs-slate/75 mt-0.5">Demanda mundial y diversificación.</p>
                                 <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-coralDark bg-rs-coral/15 px-2 py-0.5 rounded-lg">
-                                    SA: <span class="js-hs6">081090</span>
+                                    SA: <span class="js-hs6">081040</span>
                                 </span>
                             </div>
                         </a>
 
-                        <a href="https://trade.ec.europa.eu/access-to-markets/es/home" target="_blank" rel="noopener noreferrer"
+                        <a id="linkPortalAcceso" href="https://hts.usitc.gov/" target="_blank" rel="noopener noreferrer"
                             class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
                             <div class="w-10 h-10 rounded-xl bg-rs-slate text-white flex items-center justify-center shrink-0 shadow">
                                 <i class="fa-solid fa-file-shield"></i>
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
-                                    Access2Markets (UE)
+                                    <span id="lblPortalAccesoTitulo">USITC Tariff (EE. UU.)</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
                                 </h3>
                                 <p class="text-xs text-rs-slate/75 mt-0.5">Aranceles preferenciales TLC y reglas.</p>
                                 <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
-                                    HS: <span class="js-hs6">081090</span> · PE → UE
+                                    HS: <span class="js-hs6">081040</span> · PE → <span id="lblPortalCodigo">US</span>
                                 </span>
                             </div>
                         </a>
@@ -520,19 +661,19 @@
                             </div>
                         </a>
 
-                        <a id="linkRegulacionDestino" href="https://www.efsa.europa.eu/es" target="_blank" rel="noopener noreferrer"
+                        <a id="linkRegulacionDestino" href="https://www.fda.gov/food" target="_blank" rel="noopener noreferrer"
                             class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5 border-rs-coral/35">
                             <div class="w-10 h-10 rounded-xl bg-rs-coral text-white flex items-center justify-center shrink-0 shadow">
                                 <i class="fa-solid fa-scale-balanced"></i>
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
-                                    <span id="lblRegTitulo">EFSA / RASFF (UE)</span>
+                                    <span id="lblRegTitulo">FDA / FSMA & USDA-APHIS</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
                                 </h3>
-                                <p id="lblRegDesc" class="text-xs text-rs-slate/75 mt-0.5">LMRs, Novel Foods y alertas en frontera.</p>
+                                <p id="lblRegDesc" class="text-xs text-rs-slate/75 mt-0.5">Registro FDA, FSMA, alertas de importación y APHIS.</p>
                                 <span id="lblRegBadge" class="inline-block mt-2 text-[11px] font-bold text-rs-coralDark bg-rs-coral/15 px-2 py-0.5 rounded-lg">
-                                    Unión Europea
+                                    Estados Unidos
                                 </span>
                             </div>
                         </a>
@@ -548,10 +689,10 @@
                         </span>
                         <h3 class="text-xl font-display font-bold leading-snug">Generador de Prompt PESTEL Agro</h3>
                         <p class="text-xs text-white/75 mt-2 leading-relaxed">
-                            Genera un prompt profesional adaptado a <strong id="lblPromptProducto" class="text-white">Aguaymanto</strong> hacia <strong id="lblPromptPais" class="text-white">España</strong>, listo para pegar en ChatGPT o Gemini.
+                            Genera un prompt profesional adaptado a <strong id="lblPromptProducto" class="text-white">Arándanos</strong> hacia <strong id="lblPromptPais" class="text-white">EE. UU.</strong>, listo para pegar en ChatGPT o Gemini.
                         </p>
                         <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/70 font-mono leading-relaxed">
-                            Incluye: LMRs, EUDR, huella de carbono, certificaciones y barreras sanitarias de destino.
+                            Incluye: TLC vigente, regulador sanitario de destino, ranking exportador, LMRs, EUDR, certificaciones y barreras sanitarias.
                         </div>
                     </div>
                     <div class="relative z-10 mt-6 space-y-2.5">
@@ -636,22 +777,28 @@
         <!-- ==================== TAB 3: CALCULADORA SEGMENTADA DE DEMANDA Y BRECHA ==================== -->
         <div id="tab-calc" class="hidden space-y-6">
             <section class="glass-card p-5 sm:p-6">
-                <div class="mb-5">
-                    <h2 class="text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
-                            <i class="fa-solid fa-chart-line"></i>
-                        </span>
-                        Calculadora Segmentada de Demanda y Brecha
-                    </h2>
-                    <p class="text-xs text-rs-slate/80 mt-1">
-                        Aplica filtros de edad y nivel socioeconómico para estimar la población efectiva, demanda proyectada, brecha insatisfecha y meta de ventas.
-                    </p>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line"></i>
+                            </span>
+                            Calculadora Segmentada de Demanda y Brecha
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Aplica filtros de edad y nivel socioeconómico para estimar la población efectiva, demanda proyectada, brecha insatisfecha y meta de ventas.
+                        </p>
+                    </div>
+                    <button onclick="syncPopulationFromSelectedCountry()" class="btn-coral px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2 self-start sm:self-auto cursor-pointer">
+                        <i class="fa-solid fa-users"></i>
+                        <span id="lblSyncPopBtn">Usar población de EE. UU.</span>
+                    </button>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     <div class="glass-secondary p-4">
                         <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Población Potencial Total (Hab.)</label>
-                        <input type="number" id="calcPobPot" value="49871546" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                        <input type="number" id="calcPobPot" value="48700000" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
                     </div>
                     <div class="glass-secondary p-4">
                         <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Filtro Rango de Edad (%)</label>
@@ -679,19 +826,19 @@
                 <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div class="glass-link-card rounded-2xl p-4 text-center">
                         <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Población Efectiva</span>
-                        <span id="resPobEfec" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">10,473,025</span>
+                        <span id="resPobEfec" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">10,227,000</span>
                     </div>
                     <div class="glass-link-card rounded-2xl p-4 text-center">
                         <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Demanda Proyectada</span>
-                        <span id="resDemanda" class="block text-xl font-display font-extrabold text-rs-slate mt-1">26,182.6 t</span>
+                        <span id="resDemanda" class="block text-xl font-display font-extrabold text-rs-slate mt-1">25,567.5 t</span>
                     </div>
                     <div class="glass-link-card rounded-2xl p-4 text-center">
                         <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Brecha Demanda–Oferta</span>
-                        <span id="resBrecha" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">26,046.6 t</span>
+                        <span id="resBrecha" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">25,431.5 t</span>
                     </div>
                     <div class="glass-dark-card text-white p-4 text-center">
                         <span class="block text-[11px] font-bold uppercase text-rs-coral">Meta de Ventas</span>
-                        <span id="resMeta" class="block text-xl font-display font-extrabold text-white mt-1">156.3 t</span>
+                        <span id="resMeta" class="block text-xl font-display font-extrabold text-white mt-1">152.6 t</span>
                     </div>
                 </div>
             </section>
@@ -829,7 +976,7 @@
     <footer class="relative z-10 mt-8 py-5 border-t border-white/50 bg-white/30 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-rs-slate gap-2">
             <span class="font-semibold text-rs-anthracite">RS ECONOMICS · AgroExport Hub</span>
-            <span>Arancel de Aduanas del Perú 2022 (D.S. N° 404-2021-EF) · IMD World Competitiveness</span>
+            <span>Arancel de Aduanas del Perú 2022 (D.S. N° 404-2021-EF) · Base Exportaciones JSON 2024 · IMD</span>
         </div>
     </footer>
 
@@ -843,66 +990,287 @@
 
     <script>
         // ============================================================
-        // 1. REAL PERUVIAN TARIFF DATABASE (Arancel 2022 - 47 items)
+        // 1. STATE & JSON DATABASE LOADER (data/exportaciones.json)
         // ============================================================
-        const ARANCEL_DB = [
-            { spn: '0810905000', desc: 'Uchuvas (aguaymanto, uvillas) (Physalis peruviana) frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0813400000', desc: 'Las demás frutas u otros frutos secos (incluye aguaymanto deshidratado)', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0813500000', desc: 'Mezclas de frutas u otros frutos secos', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0804400000', desc: 'Aguacates (paltas), frescos o secos', av: '6%', tipo: 'Fresco' },
-            { spn: '0810400000', desc: 'Arándanos rojos, mirtilos y demás frutos del género Vaccinium', av: '6%', tipo: 'Fresco' },
-            { spn: '0804502000', desc: 'Mangos y mangostanes, frescos o secos', av: '6%', tipo: 'Fresco' },
-            { spn: '0811909100', desc: 'Mango (Mangifera indica L.) congelado', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909200', desc: 'Camu Camu (Myrciaria dubia) congelado', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909300', desc: 'Lúcuma (Lúcuma obovata) congelada', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909400', desc: 'Maracuyá (parchita) (Passiflora edulis) congelado', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909500', desc: 'Guanábana (Annona muricata) congelada', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909600', desc: 'Papaya congelada', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0811909900', desc: 'Las demás frutas u otros frutos congelados', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0806100000', desc: 'Uvas frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0806200000', desc: 'Uvas secas, incluidas las pasas', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0803901100', desc: 'Bananas frescas tipo cavendish valery', av: '6%', tipo: 'Fresco' },
-            { spn: '0803101000', desc: 'Plátanos (plantains) frescos', av: '6%', tipo: 'Fresco' },
-            { spn: '0805210000', desc: 'Mandarinas (incluidas tangerinas y satsumas) frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0805502200', desc: 'Lima Tahití (limón Tahití) (Citrus latifolia)', av: '6%', tipo: 'Fresco' },
-            { spn: '0805502100', desc: 'Limón (limón sutil, común, criollo) (Citrus aurantifolia)', av: '6%', tipo: 'Fresco' },
-            { spn: '0810901000', desc: 'Granadilla, maracuyá y demás frutas de la pasión frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0810902000', desc: 'Chirimoya, guanábana y demás anonas frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0810904000', desc: 'Pitahayas (Cereus spp.) frescas', av: '6%', tipo: 'Fresco' },
-            { spn: '0801220000', desc: 'Nueces del Brasil (castaña amazónica) sin cáscara', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0801210000', desc: 'Nueces del Brasil con cáscara', av: '6%', tipo: 'Fresco' },
-            { spn: '0709200000', desc: 'Espárragos frescos o refrigerados', av: '0%', tipo: 'Fresco' },
-            { spn: '0710801000', desc: 'Espárragos congelados', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '2005600000', desc: 'Espárragos preparados o conservados (en frasco/lata)', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0709910000', desc: 'Alcachofas (alcauciles) frescas o refrigeradas', av: '0%', tipo: 'Fresco' },
-            { spn: '2005991000', desc: 'Alcachofas preparadas o conservadas', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '0703100000', desc: 'Cebollas y chalotes frescos o refrigerados', av: '6%', tipo: 'Fresco' },
-            { spn: '0703209000', desc: 'Ajos frescos o refrigerados (excepto para siembra)', av: '6%', tipo: 'Fresco' },
-            { spn: '0714901000', desc: 'Maca (Lepidium meyenii) fresca, refrigerada o seca', av: '0%', tipo: 'Fresco' },
-            { spn: '1106201000', desc: 'Harina, sémola y polvo de maca (Lepidium meyenii)', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '1106302000', desc: 'Harina, sémola y polvo de lúcuma (Lúcuma obovata)', av: '0%', tipo: 'Valor Agregado' },
-            { spn: '0901119000', desc: 'Café sin tostar, sin descafeinar (en grano)', av: '11%', tipo: 'Fresco' },
-            { spn: '0901211000', desc: 'Café tostado, sin descafeinar, en grano', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0901212000', desc: 'Café tostado, sin descafeinar, molido', av: '11%', tipo: 'Valor Agregado' },
-            { spn: '0904211090', desc: 'Paprika seca, sin triturar ni pulverizar', av: '0%', tipo: 'Valor Agregado' },
-            { spn: '0904221000', desc: 'Paprika triturada o pulverizada', av: '0%', tipo: 'Valor Agregado' },
-            { spn: '0910110000', desc: 'Jengibre (kion) sin triturar ni pulverizar', av: '0%', tipo: 'Fresco' },
-            { spn: '0910120000', desc: 'Jengibre (kion) triturado o pulverizado', av: '0%', tipo: 'Valor Agregado' },
-            { spn: '0910300000', desc: 'Cúrcuma (palillo)', av: '0%', tipo: 'Fresco' },
-            { spn: '1008509000', desc: 'Quinua (Chenopodium quinoa), excepto para siembra', av: '6%', tipo: 'Fresco' },
-            { spn: '1801001900', desc: 'Cacao en grano, crudo (excepto para siembra)', av: '0%', tipo: 'Fresco' },
-            { spn: '1805000000', desc: 'Cacao en polvo sin adición de azúcar ni edulcorante', av: '0%', tipo: 'Valor Agregado' },
-            { spn: '2009892000', desc: 'Jugo de maracuyá (Passiflora edulis)', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '2009894000', desc: 'Jugo de mango', av: '6%', tipo: 'Valor Agregado' },
-            { spn: '2009895000', desc: 'Jugo de camu camu (Myrciaria dubia)', av: '6%', tipo: 'Valor Agregado' }
-        ];
+        let EXPORT_DB = null;
+        let PAISES_MAP = {};
+        let ARANCEL_DB = [];
+        let selectedPais = 'EE. UU.';
+        let showAllCountryProducts = false;
 
-        const DESTINO_DATA = {
-            'España': { titulo: 'EFSA / RASFF (UE)', desc: 'LMRs, Novel Foods y alertas en frontera UE.', url: 'https://www.efsa.europa.eu/es', badge: 'Unión Europea' },
-            'Países Bajos': { titulo: 'EFSA / RASFF (UE)', desc: 'LMRs, EUDR y alertas en Róterdam (UE).', url: 'https://www.efsa.europa.eu/es', badge: 'Unión Europea' },
-            'EE. UU.': { titulo: 'FDA / FSMA (EE. UU.)', desc: 'Inocuidad alimentaria, registro FDA y controles.', url: 'https://www.fda.gov/food', badge: 'Estados Unidos' },
-            'Canadá': { titulo: 'CFIA (Canadá)', desc: 'Salubridad de alimentos importados en Canadá.', url: 'https://inspection.canada.ca/', badge: 'Canadá' }
-        };
+        const QUICK_COUNTRIES = ['EE. UU.', 'Países Bajos', 'España', 'China', 'Reino Unido', 'Alemania', 'Canadá', 'Chile'];
+
+        function formatMUSD(val) {
+            if (val == null || isNaN(val)) return '—';
+            if (val >= 100) return `US$ ${Math.round(val).toLocaleString('es-PE')} M`;
+            if (val >= 10) return `US$ ${val.toFixed(1)} M`;
+            return `US$ ${val.toFixed(2)} M`;
+        }
+
+        async function loadExportDatabase() {
+            try {
+                const res = await fetch('./data/exportaciones.json');
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                EXPORT_DB = await res.json();
+
+                PAISES_MAP = {};
+                EXPORT_DB.paises.forEach(p => { PAISES_MAP[p.nombre] = p; });
+                ARANCEL_DB = EXPORT_DB.partidas || [];
+
+                document.getElementById('dbStatusBadge').textContent =
+                    `Base JSON ${EXPORT_DB.metadata.anioReferencia} · ${EXPORT_DB.paises.length} países · ${ARANCEL_DB.length} partidas`;
+                document.getElementById('lblCountPaises').textContent = EXPORT_DB.paises.length;
+                document.getElementById('lblFuenteDatos').textContent = EXPORT_DB.metadata.fuente;
+
+                populateCountryControls();
+                onCountrySelected('EE. UU.', { autoPickTopProduct: true, silent: true });
+            } catch (err) {
+                console.error('Error cargando data/exportaciones.json:', err);
+                document.getElementById('dbErrorBanner').classList.remove('hidden');
+                document.getElementById('dbStatusBadge').textContent = 'Error cargando JSON';
+            }
+        }
+
+        function populateCountryControls() {
+            const sel = document.getElementById('selectPais');
+            sel.innerHTML = EXPORT_DB.paises.map(p =>
+                `<option value="${p.nombre}">${p.bandera} ${p.nombre} (${p.bloque})</option>`
+            ).join('');
+            sel.value = selectedPais;
+
+            renderQuickCountryPills();
+        }
+
+        function renderQuickCountryPills() {
+            const container = document.getElementById('quickCountryPills');
+            container.innerHTML = QUICK_COUNTRIES
+                .filter(name => PAISES_MAP[name])
+                .map(name => {
+                    const p = PAISES_MAP[name];
+                    const isActive = name === selectedPais;
+                    return `
+                        <button type="button" onclick="onCountrySelected('${name}')"
+                            class="country-pill ${isActive ? 'active' : ''} text-xs font-semibold px-3.5 py-1.5 rounded-full flex items-center gap-1.5 cursor-pointer shadow-sm">
+                            <span>${p.bandera}</span>
+                            <span>${p.nombre}</span>
+                        </button>
+                    `;
+                }).join('');
+        }
+
+        function getProductsForCountry(countryName) {
+            const rows = [];
+            ARANCEL_DB.forEach(item => {
+                const idx = (item.destinos || []).findIndex(d => d.pais === countryName);
+                if (idx !== -1) {
+                    const d = item.destinos[idx];
+                    const fobPais = +(item.fobMUSD * (d.sharePct / 100)).toFixed(2);
+                    rows.push({
+                        ...item,
+                        rankEnProducto: idx + 1,
+                        sharePct: d.sharePct,
+                        fobPaisMUSD: fobPais
+                    });
+                }
+            });
+            rows.sort((a, b) => b.fobPaisMUSD - a.fobPaisMUSD);
+            return rows;
+        }
+
+        function onCountrySelected(countryName, opts = {}) {
+            if (!PAISES_MAP[countryName]) return;
+            selectedPais = countryName;
+            showAllCountryProducts = false;
+
+            const sel = document.getElementById('selectPais');
+            if (sel.value !== countryName) sel.value = countryName;
+
+            renderQuickCountryPills();
+
+            const p = PAISES_MAP[countryName];
+            document.getElementById('lblPaisTLC').textContent = p.tlc;
+            document.getElementById('lblPaisArancel').textContent = p.arancelRef;
+            document.getElementById('lblPaisRegulador').textContent = p.regulador.titulo;
+            document.getElementById('lblPaisPuerto').textContent = p.puertoClave;
+            document.getElementById('lblTopProdPais').textContent = `${p.bandera} ${p.nombre}`;
+            document.getElementById('lblSearchHintPais').textContent = p.nombre;
+            document.getElementById('lblChkPais').textContent = p.nombre;
+            document.getElementById('lblSyncPopBtn').textContent = `Usar población de ${p.nombre} (${(p.pobTotal / 1e6).toFixed(1)} M)`;
+
+            const countryProds = getProductsForCountry(countryName);
+            if (opts.autoPickTopProduct && countryProds.length > 0) {
+                applyTariffItem(countryProds[0].spn, { silent: true });
+            } else {
+                renderCountryTopProducts();
+                updateDashboard();
+            }
+
+            if (!opts.silent) {
+                showToast(`Destino cambiado a ${p.bandera} ${p.nombre}`);
+            }
+        }
+
+        function toggleShowAllCountryProducts() {
+            showAllCountryProducts = !showAllCountryProducts;
+            renderCountryTopProducts();
+        }
+
+        function renderCountryTopProducts() {
+            const grid = document.getElementById('countryTopProductsGrid');
+            const btnToggle = document.getElementById('btnToggleAllCountryProds');
+            const activeSpn = document.getElementById('inputPartida').value.trim();
+            const items = getProductsForCountry(selectedPais);
+
+            if (items.length === 0) {
+                grid.innerHTML = `<div class="col-span-full glass-secondary p-4 text-xs text-rs-slate text-center">No hay partidas en el Top 5 registradas para ${selectedPais}. Usa el buscador del Paso 2 para elegir cualquier partida.</div>`;
+                btnToggle.classList.add('hidden');
+                return;
+            }
+
+            const limit = showAllCountryProducts ? items.length : 6;
+            const visible = items.slice(0, limit);
+
+            if (items.length > 6) {
+                btnToggle.classList.remove('hidden');
+                btnToggle.textContent = showAllCountryProducts
+                    ? 'Mostrar Top 6'
+                    : `Ver los ${items.length} productos`;
+            } else {
+                btnToggle.classList.add('hidden');
+            }
+
+            grid.innerHTML = visible.map((item, idx) => {
+                const isSelected = item.spn === activeSpn;
+                return `
+                    <button type="button" onclick="applyTariffItem('${item.spn}')"
+                        class="glass-link-card ${isSelected ? 'rank-card-active' : ''} rounded-2xl p-3.5 text-left flex flex-col justify-between gap-2 cursor-pointer">
+                        <div class="flex items-start justify-between gap-2 w-full">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-6 h-6 rounded-full ${idx === 0 ? 'bg-rs-coral text-white' : 'bg-rs-anthracite text-white'} text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                                    ${idx + 1}
+                                </span>
+                                <span class="text-xs font-bold text-rs-anthracite truncate">${item.nombreCorto}</span>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.tipo === 'Fresco' ? 'bg-rs-slate/10 text-rs-slate' : 'bg-rs-coral/20 text-rs-coralDark'}">
+                                ${item.tipo}
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-rs-slate w-full">
+                            <span class="font-mono font-semibold">${item.spn}</span>
+                            <span class="font-bold text-rs-anthracite">${formatMUSD(item.fobPaisMUSD)} <span class="text-rs-coralDark">(${item.sharePct}%)</span></span>
+                        </div>
+                        <div class="text-[10px] text-rs-slate/75 flex items-center justify-between w-full pt-1 border-t border-rs-slate/10">
+                            <span>${selectedPais} es <strong>#${item.rankEnProducto} destino</strong> de esta partida</span>
+                            ${isSelected ? '<span class="font-bold text-rs-coralDark">Activo ✓</span>' : '<span class="text-rs-slate/50">Elegir →</span>'}
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderTopDestinationsForProduct(spn10) {
+            const container = document.getElementById('topDestinationsContainer');
+            const banner = document.getElementById('countryMatchBanner');
+            const item = ARANCEL_DB.find(i => i.spn === spn10);
+
+            const productoLabel = item ? item.nombreCorto : (document.getElementById('inputProducto').value.trim() || 'Producto personalizado');
+            document.getElementById('lblDestProdNombre').textContent = productoLabel;
+            document.getElementById('lblDestProdSPN').textContent = `SPN ${spn10}`;
+
+            if (!item || !item.destinos || item.destinos.length === 0) {
+                document.getElementById('lblFobTotal').textContent = 'Personalizado';
+                banner.innerHTML = `<span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-rs-slate/10 text-rs-slate">Partida manual · consulta Exportemos.pe / Trade Map</span>`;
+                container.innerHTML = `
+                    <div class="glass-secondary p-4 text-xs text-rs-slate text-center">
+                        Esta subpartida no figura en la base JSON inicial de 49 partidas. Puedes consultar sus destinos exactos en <strong>Exportemos.pe</strong> o <strong>Trade Map</strong> abajo.
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById('lblFobTotal').textContent = formatMUSD(item.fobMUSD);
+
+            const matchIdx = item.destinos.findIndex(d => d.pais === selectedPais);
+            const leader = item.destinos[0];
+            const leaderInfo = PAISES_MAP[leader.pais] || { bandera: '🌍', nombre: leader.pais };
+
+            if (matchIdx === 0) {
+                const fobMatch = +(item.fobMUSD * (leader.sharePct / 100)).toFixed(2);
+                banner.innerHTML = `
+                    <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-rs-coral text-white shadow-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-trophy"></i>
+                        ${selectedPais} es el #1 destino líder (${leader.sharePct}% · ${formatMUSD(fobMatch)})
+                    </span>
+                `;
+            } else if (matchIdx > 0) {
+                const match = item.destinos[matchIdx];
+                const fobMatch = +(item.fobMUSD * (match.sharePct / 100)).toFixed(2);
+                banner.innerHTML = `
+                    <span class="text-xs font-bold px-3.5 py-1.5 rounded-full bg-rs-anthracite text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-check text-rs-coral"></i>
+                        ${selectedPais}: #${matchIdx + 1} destino mundial (${match.sharePct}% · ${formatMUSD(fobMatch)})
+                    </span>
+                `;
+            } else {
+                banner.innerHTML = `
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-100/90 border border-amber-300 text-amber-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-600"></i>
+                        ${selectedPais}: mercado nicho (fuera del Top 5) · Líder: ${leaderInfo.bandera} ${leader.pais} (${leader.sharePct}%)
+                    </span>
+                    <button type="button" onclick="onCountrySelected('${leader.pais}')"
+                        class="btn-coral text-[11px] font-bold px-3 py-1.5 rounded-full cursor-pointer">
+                        Cambiar a ${leader.pais}
+                    </button>
+                `;
+            }
+
+            const sumTop = item.destinos.reduce((acc, d) => acc + d.sharePct, 0);
+            const otrosPct = Math.max(0, 100 - sumTop);
+            const maxShare = Math.max(...item.destinos.map(d => d.sharePct), 1);
+
+            let html = item.destinos.map((d, i) => {
+                const info = PAISES_MAP[d.pais] || { bandera: '🌍', nombre: d.pais, bloque: '' };
+                const isSelected = d.pais === selectedPais;
+                const fobPais = +(item.fobMUSD * (d.sharePct / 100)).toFixed(2);
+                const barWidth = Math.max(8, Math.round((d.sharePct / maxShare) * 100));
+
+                return `
+                    <button type="button" onclick="onCountrySelected('${d.pais}')"
+                        class="w-full text-left p-3 rounded-2xl transition cursor-pointer border ${isSelected
+                            ? 'bg-white/95 border-rs-coral shadow-md ring-2 ring-rs-coral/25'
+                            : 'bg-white/55 hover:bg-white/85 border-white/80'}">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-5 h-5 rounded-full ${i === 0 ? 'bg-rs-coral text-white' : 'bg-rs-slate/85 text-white'} text-[10px] font-extrabold flex items-center justify-center">
+                                    ${i + 1}
+                                </span>
+                                <span class="text-sm">${info.bandera}</span>
+                                <span class="text-xs sm:text-sm font-bold text-rs-anthracite">${d.pais}</span>
+                                ${isSelected ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rs-coral/20 text-rs-coralDark">Destino activo</span>' : ''}
+                            </div>
+                            <div class="text-xs font-mono font-bold text-rs-anthracite">
+                                ${d.sharePct}% <span class="text-rs-slate/70 font-semibold">· ${formatMUSD(fobPais)}</span>
+                            </div>
+                        </div>
+                        <div class="w-full bg-rs-cream/90 rounded-full h-2.5 overflow-hidden">
+                            <div class="progress-bar-fill h-2.5 rounded-full ${isSelected || i === 0 ? 'bg-rs-coral' : 'bg-rs-slate/75'}" style="width: ${barWidth}%;"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+
+            if (otrosPct > 0) {
+                const fobOtros = +(item.fobMUSD * (otrosPct / 100)).toFixed(2);
+                html += `
+                    <div class="px-3 py-2 rounded-xl bg-rs-cream/55 border border-white/70 flex items-center justify-between text-xs text-rs-slate">
+                        <span><i class="fa-solid fa-globe mr-1.5 text-rs-slate/60"></i> Otros destinos del mundo</span>
+                        <span class="font-mono font-semibold">${otrosPct}% · ${formatMUSD(fobOtros)}</span>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
 
         // ============================================================
         // 2. IMD WEIGHTED MATRIX DATA (15 Strategic Criteria)
@@ -1021,31 +1389,62 @@
 
         function filterTariffDropdown() {
             const q = document.getElementById('tariffSearch').value.trim().toLowerCase();
+            const onlyTop = document.getElementById('chkOnlyCountryTop').checked;
             const dd = document.getElementById('tariffDropdown');
-            const matches = ARANCEL_DB.filter(item =>
-                item.desc.toLowerCase().includes(q) || item.spn.includes(q)
-            ).slice(0, 12);
+
+            let matches = ARANCEL_DB.filter(item => {
+                const textMatch = !q ||
+                    item.desc.toLowerCase().includes(q) ||
+                    (item.nombreCorto && item.nombreCorto.toLowerCase().includes(q)) ||
+                    item.spn.includes(q);
+                if (!textMatch) return false;
+                if (onlyTop) {
+                    return (item.destinos || []).some(d => d.pais === selectedPais);
+                }
+                return true;
+            });
+
+            // Prioritize products where selectedPais is in Top 5, sorted by FOB to selectedPais
+            matches.sort((a, b) => {
+                const da = (a.destinos || []).find(d => d.pais === selectedPais);
+                const db = (b.destinos || []).find(d => d.pais === selectedPais);
+                const fa = da ? a.fobMUSD * da.sharePct : -1;
+                const fb = db ? b.fobMUSD * db.sharePct : -1;
+                if (fa !== fb) return fb - fa;
+                return (b.fobMUSD || 0) - (a.fobMUSD || 0);
+            });
+
+            matches = matches.slice(0, 15);
 
             if (matches.length === 0) {
-                dd.innerHTML = `<div class="p-3 text-xs text-rs-slate text-center">No se encontraron partidas para "${q}".</div>`;
+                dd.innerHTML = `<div class="p-3 text-xs text-rs-slate text-center">No se encontraron partidas${onlyTop ? ` Top en ${selectedPais}` : ''} para "${q}".</div>`;
             } else {
-                dd.innerHTML = matches.map(item => `
-                    <button type="button" onclick="applyTariffItem('${item.spn}')"
-                        class="w-full text-left px-4 py-2.5 hover:bg-rs-cream/80 transition flex items-center justify-between gap-3 cursor-pointer">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-rs-anthracite truncate">${item.desc}</div>
-                            <div class="text-[11px] font-mono text-rs-slate">SPN: ${item.spn} · A/V: ${item.av}</div>
-                        </div>
-                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.tipo === 'Fresco' ? 'bg-rs-slate/10 text-rs-slate' : 'bg-rs-coral/20 text-rs-coralDark'}">
-                            ${item.tipo}
-                        </span>
-                    </button>
-                `).join('');
+                dd.innerHTML = matches.map(item => {
+                    const dest = (item.destinos || []).find(d => d.pais === selectedPais);
+                    const topLeader = (item.destinos || [])[0];
+                    return `
+                        <button type="button" onclick="applyTariffItem('${item.spn}')"
+                            class="w-full text-left px-4 py-2.5 hover:bg-rs-cream/80 transition flex items-center justify-between gap-3 cursor-pointer">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-rs-anthracite truncate flex items-center gap-1.5">
+                                    ${dest ? `<span class="text-rs-coralDark" title="Top 5 en ${selectedPais}">★</span>` : ''}
+                                    <span>${item.desc}</span>
+                                </div>
+                                <div class="text-[11px] font-mono text-rs-slate">
+                                    SPN: ${item.spn} · A/V: ${item.av} · Líder: ${topLeader ? `${topLeader.pais} (${topLeader.sharePct}%)` : '—'}
+                                </div>
+                            </div>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.tipo === 'Fresco' ? 'bg-rs-slate/10 text-rs-slate' : 'bg-rs-coral/20 text-rs-coralDark'}">
+                                ${item.tipo}
+                            </span>
+                        </button>
+                    `;
+                }).join('');
             }
             dd.classList.remove('hidden');
         }
 
-        function applyTariffItem(spn) {
+        function applyTariffItem(spn, opts = {}) {
             const item = ARANCEL_DB.find(i => i.spn === spn);
             if (!item) return;
             document.getElementById('inputProducto').value = item.desc;
@@ -1054,13 +1453,11 @@
             document.getElementById('lblAV').textContent = item.av;
             document.getElementById('tariffSearch').value = '';
             document.getElementById('tariffDropdown').classList.add('hidden');
+            renderCountryTopProducts();
             updateDashboard();
-            showToast(`Partida ${item.spn} aplicada`);
-        }
-
-        function selectPartidaByCode(spn, pais) {
-            document.getElementById('selectPais').value = pais;
-            applyTariffItem(spn);
+            if (!opts.silent) {
+                showToast(`Partida ${item.spn} (${item.nombreCorto}) aplicada`);
+            }
         }
 
         // Close dropdown when clicking outside
@@ -1087,13 +1484,14 @@
             const hs6 = spn10.slice(0, 6);
             const cap = spn10.slice(0, 2);
             const tipo = document.getElementById('selectTipo').value;
-            const pais = document.getElementById('selectPais').value;
+            const pais = selectedPais;
+            const paisInfo = PAISES_MAP[pais];
 
             document.getElementById('badgeSA').textContent = hs6;
             document.getElementById('lblHS6').textContent = hs6;
             document.getElementById('lblCap').textContent = `Cap. ${cap}`;
             document.getElementById('lblResumenPartida').textContent = `${spn10} (SA: ${hs6})`;
-            document.getElementById('lblResumenPais').textContent = pais;
+            document.getElementById('lblResumenPais').textContent = paisInfo ? `${paisInfo.bandera} ${pais}` : pais;
             document.getElementById('lblPromptProducto').textContent = producto;
             document.getElementById('lblPromptPais').textContent = pais;
             document.getElementById('lblTipoChecklist').textContent = tipo;
@@ -1109,14 +1507,29 @@
                 document.getElementById('lblStep8Detail').textContent = 'Procesamiento industrial, mermas y BPM';
             }
 
-            const reg = DESTINO_DATA[pais] || DESTINO_DATA['España'];
-            document.getElementById('linkRegulacionDestino').href = reg.url;
-            document.getElementById('lblRegTitulo').textContent = reg.titulo;
-            document.getElementById('lblRegDesc').textContent = reg.desc;
-            document.getElementById('lblRegBadge').textContent = reg.badge;
+            if (paisInfo) {
+                document.getElementById('linkRegulacionDestino').href = paisInfo.regulador.url;
+                document.getElementById('lblRegTitulo').textContent = paisInfo.regulador.titulo;
+                document.getElementById('lblRegDesc').textContent = paisInfo.regulador.desc;
+                document.getElementById('lblRegBadge').textContent = paisInfo.regulador.badge;
+
+                document.getElementById('linkPortalAcceso').href = paisInfo.portalAcceso.url;
+                document.getElementById('lblPortalAccesoTitulo').textContent = paisInfo.portalAcceso.nombre;
+                document.getElementById('lblPortalCodigo').textContent = paisInfo.codigo;
+            }
+
+            renderTopDestinationsForProduct(spn10);
         }
 
         function copyToClipboard(text, message) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast(message)).catch(() => fallbackCopy(text, message));
+            } else {
+                fallbackCopy(text, message);
+            }
+        }
+
+        function fallbackCopy(text, message) {
             const ta = document.createElement('textarea');
             ta.value = text;
             ta.style.position = 'fixed';
@@ -1134,15 +1547,30 @@
 
         function copyPestelPrompt() {
             const producto = document.getElementById('inputProducto').value.trim() || 'Producto Agro';
-            const partida = document.getElementById('inputPartida').value.trim() || '0810905000';
+            const partida = document.getElementById('inputPartida').value.trim() || '0810400000';
             const tipo = document.getElementById('selectTipo').value;
-            const pais = document.getElementById('selectPais').value;
-            const prompt = `Actúa como consultor senior de RS ECONOMICS en agroexportación. Elabora una matriz PESTEL ejecutiva (Político, Económico, Social, Tecnológico, Ecológico y Legal) para exportar "${producto}" (Partida: ${partida}, categoría: ${tipo}) desde Perú hacia "${pais}".\n\nFormato tabla: Variable | Tendencia | Descripción breve | Oportunidad | Riesgo/Barrera (incluye LMRs, EUDR, huella de carbono, certificaciones y requisitos sanitarios).`;
+            const pais = selectedPais;
+            const paisInfo = PAISES_MAP[pais];
+            const item = ARANCEL_DB.find(i => i.spn === partida);
+            const matchIdx = item ? (item.destinos || []).findIndex(d => d.pais === pais) : -1;
+
+            let contextoMercado = '';
+            if (paisInfo) {
+                contextoMercado += `\nAcuerdo comercial vigente: ${paisInfo.tlc}. Entidad sanitaria principal: ${paisInfo.regulador.titulo}.`;
+            }
+            if (item && matchIdx !== -1) {
+                const d = item.destinos[matchIdx];
+                contextoMercado += `\nPosición del destino: #${matchIdx + 1} comprador de esta partida desde Perú (~${d.sharePct}% de participación referencial).`;
+            } else if (item && item.destinos && item.destinos.length > 0) {
+                contextoMercado += `\nNota estratégica: ${pais} es un mercado nicho/emergente para esta partida (líder actual: ${item.destinos[0].pais} con ${item.destinos[0].sharePct}%).`;
+            }
+
+            const prompt = `Actúa como consultor senior de RS ECONOMICS en agroexportación. Elabora una matriz PESTEL ejecutiva (Político, Económico, Social, Tecnológico, Ecológico y Legal) para exportar "${producto}" (Partida SPN: ${partida}, categoría: ${tipo}) desde Perú hacia "${pais}".${contextoMercado}\n\nFormato tabla: Variable | Tendencia | Descripción breve | Oportunidad | Riesgo/Barrera (incluye LMRs, EUDR si aplica, huella de carbono, certificaciones y requisitos sanitarios del país destino).`;
             copyToClipboard(prompt, 'Prompt PESTEL copiado');
         }
 
         function copyPartida() {
-            const partida = document.getElementById('inputPartida').value.trim() || '0810905000';
+            const partida = document.getElementById('inputPartida').value.trim() || '0810400000';
             copyToClipboard(partida, `Partida ${partida} copiada`);
         }
 
@@ -1158,6 +1586,14 @@
         // ============================================================
         // 5. SEGMENTED DEMAND & GAP CALCULATOR
         // ============================================================
+        function syncPopulationFromSelectedCountry() {
+            const p = PAISES_MAP[selectedPais];
+            if (!p || !p.pobTotal) return;
+            document.getElementById('calcPobPot').value = p.pobTotal;
+            calculateGap();
+            showToast(`Población de ${p.bandera} ${p.nombre} aplicada (${p.pobTotal.toLocaleString('es-PE')} hab.)`);
+        }
+
         function calculateGap() {
             const pobPot = parseFloat(document.getElementById('calcPobPot').value) || 0;
             const edadPct = (parseFloat(document.getElementById('calcEdadPct').value) || 0) / 100;
@@ -1221,10 +1657,10 @@
 
         // Initialize on load
         window.onload = function () {
-            updateDashboard();
             renderIMDTable();
             calculateGap();
             loadChecklist();
+            loadExportDatabase();
         };
     </script>
 </body>

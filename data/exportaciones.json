@@ -1,0 +1,1069 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "anioReferencia": 2024,
+    "fuente": "Base referencial RS ECONOMICS elaborada con estadísticas públicas MIDAGRI / SUNAT / PromPerú 2024",
+    "unidadFob": "Millones de USD (FOB)",
+    "totalAgroexportPeruMUSD": 12798,
+    "nota": "Cifras referenciales para inteligencia comercial inicial. Puedes actualizar 'fobMUSD' y 'sharePct' con exportaciones de SUNAT, Veritrade o ADEX Data Trade."
+  },
+  "paises": [
+    {
+      "nombre": "EE. UU.",
+      "codigo": "US",
+      "bandera": "🇺🇸",
+      "bloque": "Norteamérica",
+      "tlc": "APC Perú – Estados Unidos (vigente desde 2009)",
+      "arancelRef": "0% (mayoría agro desgravada)",
+      "pobTotal": 336000000,
+      "puertoClave": "Filadelfia / Miami / Long Beach (10–14 días marítimo)",
+      "portalAcceso": {
+        "nombre": "USITC Tariff (EE. UU.)",
+        "url": "https://hts.usitc.gov/"
+      },
+      "regulador": {
+        "titulo": "FDA / FSMA & USDA-APHIS",
+        "desc": "Registro FDA, FSMA, alertas de importación y admisibilidad fitosanitaria APHIS.",
+        "url": "https://www.fda.gov/food",
+        "badge": "Estados Unidos"
+      }
+    },
+    {
+      "nombre": "Países Bajos",
+      "codigo": "NL",
+      "bandera": "🇳🇱",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 17950000,
+      "puertoClave": "Puerto de Róterdam – Hub logístico europeo (18–22 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / RASFF & NVWA (UE)",
+        "desc": "LMRs estrictos, normativa EUDR y controles fitosanitarios en Róterdam.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "España",
+      "codigo": "ES",
+      "bandera": "🇪🇸",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 48700000,
+      "puertoClave": "Algeciras / Valencia / Barcelona (17–21 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / RASFF & AESAN (UE)",
+        "desc": "LMRs, Novel Foods, EUDR y alertas sanitarias en frontera europea.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "China",
+      "codigo": "CN",
+      "bandera": "🇨🇳",
+      "bloque": "Asia",
+      "tlc": "TLC Perú – China (vigente 2010 · optimizado 2024)",
+      "arancelRef": "0% en partidas con protocolo sanitario",
+      "pobTotal": 1409000000,
+      "puertoClave": "Shanghái / Hong Kong / Chancay–Shanghái (~23 días)",
+      "portalAcceso": {
+        "nombre": "Acuerdos Comerciales MINCETUR",
+        "url": "https://www.acuerdoscomerciales.gob.pe/"
+      },
+      "regulador": {
+        "titulo": "GACC (Aduana de China)",
+        "desc": "Registro de plantas CIFER y protocolos fitosanitarios bilaterales SENASA–GACC.",
+        "url": "http://english.customs.gov.cn/",
+        "badge": "China"
+      }
+    },
+    {
+      "nombre": "Reino Unido",
+      "codigo": "GB",
+      "bandera": "🇬🇧",
+      "bloque": "Europa (no UE)",
+      "tlc": "Acuerdo Comercial Países Andinos – Reino Unido (2021)",
+      "arancelRef": "0% (continuidad preferencia TLC)",
+      "pobTotal": 68300000,
+      "puertoClave": "London Gateway / Felixstowe (18–23 días)",
+      "portalAcceso": {
+        "nombre": "UK Global Online Tariff",
+        "url": "https://www.trade-tariff.service.gov.uk/find_commodity"
+      },
+      "regulador": {
+        "titulo": "FSA / DEFRA (Reino Unido)",
+        "desc": "Seguridad alimentaria, LMRs británicos (GB MRL) y controles IPAFFS.",
+        "url": "https://www.food.gov.uk/",
+        "badge": "Reino Unido"
+      }
+    },
+    {
+      "nombre": "Alemania",
+      "codigo": "DE",
+      "bandera": "🇩🇪",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 84500000,
+      "puertoClave": "Hamburgo / vía Róterdam (20–24 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / BVL (Alemania – UE)",
+        "desc": "Alta exigencia orgánica (Bio-Siegel), LMRs, EUDR y trazabilidad social.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "Canadá",
+      "codigo": "CA",
+      "bandera": "🇨🇦",
+      "bloque": "Norteamérica",
+      "tlc": "TLC Perú – Canadá (vigente 2009) & CPTPP",
+      "arancelRef": "0% (agro desgravado)",
+      "pobTotal": 41000000,
+      "puertoClave": "Montreal / Vancouver / Toronto (14–18 días)",
+      "portalAcceso": {
+        "nombre": "Canada Tariff Finder",
+        "url": "https://www.tariffinder.ca/"
+      },
+      "regulador": {
+        "titulo": "CFIA (Canadá)",
+        "desc": "Reglamento SFCR de alimentos seguros, etiquetado bilingüe (EN/FR) y LMRs.",
+        "url": "https://inspection.canada.ca/",
+        "badge": "Canadá"
+      }
+    },
+    {
+      "nombre": "Chile",
+      "codigo": "CL",
+      "bandera": "🇨🇱",
+      "bloque": "Alianza del Pacífico / LATAM",
+      "tlc": "TLC Perú – Chile (2009) & Alianza del Pacífico",
+      "arancelRef": "0% (libre comercio bilateral)",
+      "pobTotal": 19900000,
+      "puertoClave": "San Antonio / Valparaíso / terrestre Arica (3–5 días)",
+      "portalAcceso": {
+        "nombre": "Aduanas de Chile",
+        "url": "https://www.aduana.cl/"
+      },
+      "regulador": {
+        "titulo": "SAG & MINSAL (Chile)",
+        "desc": "Certificación fitosanitaria SAG y sellos nutricionales de etiquetado frontal.",
+        "url": "https://www.sag.gob.cl/",
+        "badge": "Chile"
+      }
+    },
+    {
+      "nombre": "México",
+      "codigo": "MX",
+      "bandera": "🇲🇽",
+      "bloque": "Alianza del Pacífico / LATAM",
+      "tlc": "AIC Perú – México (2012) & Alianza del Pacífico",
+      "arancelRef": "0% en mayoría agro (verificar cuotas)",
+      "pobTotal": 130000000,
+      "puertoClave": "Manzanillo / Lázaro Cárdenas (8–11 días)",
+      "portalAcceso": {
+        "nombre": "SNICE (México)",
+        "url": "https://www.snice.gob.mx/"
+      },
+      "regulador": {
+        "titulo": "SENASICA & COFEPRIS (México)",
+        "desc": "Hojas de requisitos fitosanitarios (MCRFI) y norma NOM-051 para procesados.",
+        "url": "https://www.gob.mx/senasica",
+        "badge": "México"
+      }
+    },
+    {
+      "nombre": "Japón",
+      "codigo": "JP",
+      "bandera": "🇯🇵",
+      "bloque": "Asia",
+      "tlc": "AAE Perú – Japón (2012) & CPTPP",
+      "arancelRef": "0%–preferencial según cronograma AAE/CPTPP",
+      "pobTotal": 123700000,
+      "puertoClave": "Tokio / Yokohama / Kobe (26–32 días)",
+      "portalAcceso": {
+        "nombre": "Japan Customs Tariff",
+        "url": "https://www.customs.go.jp/english/tariff/"
+      },
+      "regulador": {
+        "titulo": "MAFF & MHLW (Japón)",
+        "desc": "Ley de Sanidad Alimentaria, lista positiva de plaguicidas y estándar JAS.",
+        "url": "https://www.mhlw.go.jp/english/",
+        "badge": "Japón"
+      }
+    },
+    {
+      "nombre": "Corea del Sur",
+      "codigo": "KR",
+      "bandera": "🇰🇷",
+      "bloque": "Asia",
+      "tlc": "TLC Perú – Corea del Sur (vigente 2011)",
+      "arancelRef": "0% en gran parte de agroindustria",
+      "pobTotal": 51700000,
+      "puertoClave": "Busán / Incheon (25–30 días)",
+      "portalAcceso": {
+        "nombre": "Acuerdos Comerciales MINCETUR",
+        "url": "https://www.acuerdoscomerciales.gob.pe/"
+      },
+      "regulador": {
+        "titulo": "APQA & MFDS (Corea del Sur)",
+        "desc": "Sistema PLS de límites de pesticidas y protocolos de tratamiento en frío.",
+        "url": "https://www.mfds.go.kr/eng/index.do",
+        "badge": "Corea del Sur"
+      }
+    },
+    {
+      "nombre": "Bélgica",
+      "codigo": "BE",
+      "bandera": "🇧🇪",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 11800000,
+      "puertoClave": "Puerto de Amberes – Hub de café y cacao (19–23 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / FASFC (Bélgica – UE)",
+        "desc": "Reglamento EUDR (cero deforestación en café/cacao), cadmio y LMRs UE.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "Italia",
+      "codigo": "IT",
+      "bandera": "🇮🇹",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 58900000,
+      "puertoClave": "Génova / Trieste (21–26 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / Min. Salute (Italia – UE)",
+        "desc": "LMRs UE, límites de cadmio en cacao y certificaciones de trazabilidad.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "Francia",
+      "codigo": "FR",
+      "bandera": "🇫🇷",
+      "bloque": "Unión Europea",
+      "tlc": "Acuerdo Comercial Perú – Unión Europea (2013)",
+      "arancelRef": "0% (preferencia TLC UE)",
+      "pobTotal": 68400000,
+      "puertoClave": "Le Havre / Marsella / vía Róterdam (19–24 días)",
+      "portalAcceso": {
+        "nombre": "Access2Markets (UE)",
+        "url": "https://trade.ec.europa.eu/access-to-markets/es/home"
+      },
+      "regulador": {
+        "titulo": "EFSA / ANSES (Francia – UE)",
+        "desc": "Controles DGCCRF, etiquetado en francés, EUDR y LMRs europeos.",
+        "url": "https://www.efsa.europa.eu/es",
+        "badge": "Unión Europea"
+      }
+    },
+    {
+      "nombre": "Colombia",
+      "codigo": "CO",
+      "bandera": "🇨🇴",
+      "bloque": "Comunidad Andina (CAN)",
+      "tlc": "Comunidad Andina (CAN) & Alianza del Pacífico",
+      "arancelRef": "0% (Zona de Libre Comercio CAN)",
+      "pobTotal": 52700000,
+      "puertoClave": "Buenaventura / Cartagena (4–7 días)",
+      "portalAcceso": {
+        "nombre": "DIAN Muisca (Colombia)",
+        "url": "https://www.dian.gov.co/"
+      },
+      "regulador": {
+        "titulo": "ICA & INVIMA (Colombia)",
+        "desc": "Permisos fitosanitarios ICA y registro sanitario INVIMA para procesados.",
+        "url": "https://www.ica.gov.co/",
+        "badge": "Colombia"
+      }
+    },
+    {
+      "nombre": "Ecuador",
+      "codigo": "EC",
+      "bandera": "🇪🇨",
+      "bloque": "Comunidad Andina (CAN)",
+      "tlc": "Comunidad Andina (CAN)",
+      "arancelRef": "0% (Zona de Libre Comercio CAN)",
+      "pobTotal": 18200000,
+      "puertoClave": "Guayaquil / paso fronterizo Huaquillas (2–4 días)",
+      "portalAcceso": {
+        "nombre": "SENAE (Ecuador)",
+        "url": "https://www.aduana.gob.ec/"
+      },
+      "regulador": {
+        "titulo": "AGROCALIDAD & ARCSA (Ecuador)",
+        "desc": "Permiso fitosanitario de importación y notificación sanitaria ARCSA.",
+        "url": "https://www.agrocalidad.gob.ec/",
+        "badge": "Ecuador"
+      }
+    }
+  ],
+  "partidas": [
+    {
+      "spn": "0810905000",
+      "nombreCorto": "Aguaymanto fresco",
+      "desc": "Uchuvas (aguaymanto, uvillas) (Physalis peruviana) frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 4.2,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 34 },
+        { "pais": "Alemania", "sharePct": 22 },
+        { "pais": "EE. UU.", "sharePct": 19 },
+        { "pais": "España", "sharePct": 11 },
+        { "pais": "Canadá", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0813400000",
+      "nombreCorto": "Aguaymanto y frutas deshidratadas",
+      "desc": "Las demás frutas u otros frutos secos (incluye aguaymanto deshidratado)",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 22.5,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 38 },
+        { "pais": "Alemania", "sharePct": 18 },
+        { "pais": "Países Bajos", "sharePct": 15 },
+        { "pais": "Canadá", "sharePct": 11 },
+        { "pais": "Reino Unido", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0813500000",
+      "nombreCorto": "Mezclas de frutas secas",
+      "desc": "Mezclas de frutas u otros frutos secos",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 5.8,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 41 },
+        { "pais": "Chile", "sharePct": 18 },
+        { "pais": "Países Bajos", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 11 },
+        { "pais": "Canadá", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0804400000",
+      "nombreCorto": "Palta Hass (Aguacate)",
+      "desc": "Aguacates (paltas), frescos o secos",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 1248.0,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 32 },
+        { "pais": "España", "sharePct": 21 },
+        { "pais": "EE. UU.", "sharePct": 15 },
+        { "pais": "Chile", "sharePct": 11 },
+        { "pais": "Reino Unido", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0810400000",
+      "nombreCorto": "Arándanos frescos",
+      "desc": "Arándanos rojos, mirtilos y demás frutos del género Vaccinium",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 2270.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 55 },
+        { "pais": "Países Bajos", "sharePct": 21 },
+        { "pais": "China", "sharePct": 10 },
+        { "pais": "Reino Unido", "sharePct": 6 },
+        { "pais": "España", "sharePct": 3 }
+      ]
+    },
+    {
+      "spn": "0804502000",
+      "nombreCorto": "Mango fresco",
+      "desc": "Mangos y mangostanes, frescos o secos",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 317.0,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 38 },
+        { "pais": "EE. UU.", "sharePct": 32 },
+        { "pais": "España", "sharePct": 8 },
+        { "pais": "Reino Unido", "sharePct": 7 },
+        { "pais": "Corea del Sur", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0811909100",
+      "nombreCorto": "Mango congelado",
+      "desc": "Mango (Mangifera indica L.) congelado",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 165.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 44 },
+        { "pais": "Canadá", "sharePct": 14 },
+        { "pais": "Japón", "sharePct": 12 },
+        { "pais": "Países Bajos", "sharePct": 10 },
+        { "pais": "Bélgica", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0811909200",
+      "nombreCorto": "Camu Camu congelado",
+      "desc": "Camu Camu (Myrciaria dubia) congelado",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 3.4,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 46 },
+        { "pais": "Japón", "sharePct": 21 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "Canadá", "sharePct": 9 },
+        { "pais": "Reino Unido", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0811909300",
+      "nombreCorto": "Lúcuma congelada",
+      "desc": "Lúcuma (Lúcuma obovata) congelada",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 4.8,
+      "destinos": [
+        { "pais": "Chile", "sharePct": 42 },
+        { "pais": "EE. UU.", "sharePct": 31 },
+        { "pais": "España", "sharePct": 10 },
+        { "pais": "Italia", "sharePct": 7 },
+        { "pais": "Japón", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0811909400",
+      "nombreCorto": "Maracuyá congelado",
+      "desc": "Maracuyá (parchita) (Passiflora edulis) congelado",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 19.5,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 35 },
+        { "pais": "EE. UU.", "sharePct": 28 },
+        { "pais": "Chile", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 9 },
+        { "pais": "Francia", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0811909500",
+      "nombreCorto": "Guanábana congelada",
+      "desc": "Guanábana (Annona muricata) congelada",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 2.9,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 54 },
+        { "pais": "España", "sharePct": 16 },
+        { "pais": "Chile", "sharePct": 12 },
+        { "pais": "Canadá", "sharePct": 9 },
+        { "pais": "Países Bajos", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0811909600",
+      "nombreCorto": "Papaya congelada",
+      "desc": "Papaya congelada",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 3.6,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 51 },
+        { "pais": "Canadá", "sharePct": 17 },
+        { "pais": "Chile", "sharePct": 12 },
+        { "pais": "Países Bajos", "sharePct": 9 },
+        { "pais": "Japón", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0811909900",
+      "nombreCorto": "Otras frutas congeladas",
+      "desc": "Las demás frutas u otros frutos congelados",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 118.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 43 },
+        { "pais": "Países Bajos", "sharePct": 16 },
+        { "pais": "Canadá", "sharePct": 13 },
+        { "pais": "Japón", "sharePct": 10 },
+        { "pais": "Bélgica", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0806100000",
+      "nombreCorto": "Uvas frescas",
+      "desc": "Uvas frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 1705.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 47 },
+        { "pais": "Países Bajos", "sharePct": 13 },
+        { "pais": "México", "sharePct": 8 },
+        { "pais": "China", "sharePct": 7 },
+        { "pais": "Reino Unido", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0806200000",
+      "nombreCorto": "Uvas pasas / secas",
+      "desc": "Uvas secas, incluidas las pasas",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 18.2,
+      "destinos": [
+        { "pais": "Colombia", "sharePct": 34 },
+        { "pais": "Ecuador", "sharePct": 22 },
+        { "pais": "EE. UU.", "sharePct": 18 },
+        { "pais": "Chile", "sharePct": 11 },
+        { "pais": "México", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0803901100",
+      "nombreCorto": "Banano orgánico fresco",
+      "desc": "Bananas frescas tipo cavendish valery",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 142.0,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 37 },
+        { "pais": "EE. UU.", "sharePct": 23 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "Corea del Sur", "sharePct": 10 },
+        { "pais": "Japón", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0803101000",
+      "nombreCorto": "Plátanos (plantains) frescos",
+      "desc": "Plátanos (plantains) frescos",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 14.5,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 62 },
+        { "pais": "España", "sharePct": 14 },
+        { "pais": "Chile", "sharePct": 10 },
+        { "pais": "Canadá", "sharePct": 7 },
+        { "pais": "Italia", "sharePct": 4 }
+      ]
+    },
+    {
+      "spn": "0805210000",
+      "nombreCorto": "Mandarinas frescas",
+      "desc": "Mandarinas (incluidas tangerinas y satsumas) frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 255.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 44 },
+        { "pais": "Reino Unido", "sharePct": 15 },
+        { "pais": "Países Bajos", "sharePct": 14 },
+        { "pais": "Canadá", "sharePct": 10 },
+        { "pais": "México", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0805502200",
+      "nombreCorto": "Limón Tahití",
+      "desc": "Lima Tahití (limón Tahití) (Citrus latifolia)",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 48.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 39 },
+        { "pais": "Países Bajos", "sharePct": 22 },
+        { "pais": "Reino Unido", "sharePct": 14 },
+        { "pais": "Chile", "sharePct": 13 },
+        { "pais": "España", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0805502100",
+      "nombreCorto": "Limón sutil peruano",
+      "desc": "Limón (limón sutil, común, criollo) (Citrus aurantifolia)",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 21.0,
+      "destinos": [
+        { "pais": "Chile", "sharePct": 64 },
+        { "pais": "EE. UU.", "sharePct": 16 },
+        { "pais": "Ecuador", "sharePct": 9 },
+        { "pais": "España", "sharePct": 6 },
+        { "pais": "Países Bajos", "sharePct": 3 }
+      ]
+    },
+    {
+      "spn": "0810901000",
+      "nombreCorto": "Granadilla y maracuyá frescos",
+      "desc": "Granadilla, maracuyá y demás frutas de la pasión frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 6.4,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 38 },
+        { "pais": "España", "sharePct": 21 },
+        { "pais": "Canadá", "sharePct": 15 },
+        { "pais": "Francia", "sharePct": 12 },
+        { "pais": "Italia", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0810902000",
+      "nombreCorto": "Chirimoya y guanábana frescas",
+      "desc": "Chirimoya, guanábana y demás anonas frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 2.1,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 36 },
+        { "pais": "Chile", "sharePct": 26 },
+        { "pais": "Canadá", "sharePct": 15 },
+        { "pais": "España", "sharePct": 12 },
+        { "pais": "Países Bajos", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0810904000",
+      "nombreCorto": "Pitahaya fresca",
+      "desc": "Pitahayas (Cereus spp.) frescas",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 3.8,
+      "destinos": [
+        { "pais": "España", "sharePct": 31 },
+        { "pais": "Países Bajos", "sharePct": 27 },
+        { "pais": "Francia", "sharePct": 15 },
+        { "pais": "Reino Unido", "sharePct": 12 },
+        { "pais": "Canadá", "sharePct": 9 }
+      ]
+    },
+    {
+      "spn": "0801220000",
+      "nombreCorto": "Castaña amazónica sin cáscara",
+      "desc": "Nueces del Brasil (castaña amazónica) sin cáscara",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 64.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 33 },
+        { "pais": "Corea del Sur", "sharePct": 19 },
+        { "pais": "Países Bajos", "sharePct": 14 },
+        { "pais": "Reino Unido", "sharePct": 12 },
+        { "pais": "Alemania", "sharePct": 10 }
+      ]
+    },
+    {
+      "spn": "0801210000",
+      "nombreCorto": "Castaña amazónica con cáscara",
+      "desc": "Nueces del Brasil con cáscara",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 3.2,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 38 },
+        { "pais": "Alemania", "sharePct": 21 },
+        { "pais": "Países Bajos", "sharePct": 16 },
+        { "pais": "Reino Unido", "sharePct": 12 },
+        { "pais": "Italia", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "0709200000",
+      "nombreCorto": "Espárragos frescos",
+      "desc": "Espárragos frescos o refrigerados",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 407.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 68 },
+        { "pais": "España", "sharePct": 11 },
+        { "pais": "Reino Unido", "sharePct": 8 },
+        { "pais": "Países Bajos", "sharePct": 6 },
+        { "pais": "Canadá", "sharePct": 3 }
+      ]
+    },
+    {
+      "spn": "0710801000",
+      "nombreCorto": "Espárragos congelados",
+      "desc": "Espárragos congelados",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 38.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 41 },
+        { "pais": "España", "sharePct": 20 },
+        { "pais": "Japón", "sharePct": 15 },
+        { "pais": "Alemania", "sharePct": 11 },
+        { "pais": "Italia", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "2005600000",
+      "nombreCorto": "Espárragos en conserva",
+      "desc": "Espárragos preparados o conservados (en frasco/lata)",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 89.0,
+      "destinos": [
+        { "pais": "España", "sharePct": 39 },
+        { "pais": "EE. UU.", "sharePct": 24 },
+        { "pais": "Francia", "sharePct": 15 },
+        { "pais": "Alemania", "sharePct": 10 },
+        { "pais": "Países Bajos", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0709910000",
+      "nombreCorto": "Alcachofas frescas",
+      "desc": "Alcachofas (alcauciles) frescas o refrigeradas",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 2.4,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 52 },
+        { "pais": "España", "sharePct": 21 },
+        { "pais": "Francia", "sharePct": 12 },
+        { "pais": "Países Bajos", "sharePct": 8 },
+        { "pais": "Canadá", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "2005991000",
+      "nombreCorto": "Alcachofas en conserva",
+      "desc": "Alcachofas preparadas o conservadas",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 74.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 63 },
+        { "pais": "España", "sharePct": 16 },
+        { "pais": "Francia", "sharePct": 8 },
+        { "pais": "Alemania", "sharePct": 6 },
+        { "pais": "Países Bajos", "sharePct": 4 }
+      ]
+    },
+    {
+      "spn": "0703100000",
+      "nombreCorto": "Cebollas frescas",
+      "desc": "Cebollas y chalotes frescos o refrigerados",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 129.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 56 },
+        { "pais": "Colombia", "sharePct": 18 },
+        { "pais": "España", "sharePct": 11 },
+        { "pais": "Chile", "sharePct": 7 },
+        { "pais": "Ecuador", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0703209000",
+      "nombreCorto": "Ajos frescos",
+      "desc": "Ajos frescos o refrigerados (excepto para siembra)",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 56.0,
+      "destinos": [
+        { "pais": "México", "sharePct": 36 },
+        { "pais": "EE. UU.", "sharePct": 28 },
+        { "pais": "Ecuador", "sharePct": 15 },
+        { "pais": "Colombia", "sharePct": 12 },
+        { "pais": "España", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0714901000",
+      "nombreCorto": "Maca fresca o seca",
+      "desc": "Maca (Lepidium meyenii) fresca, refrigerada o seca",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 7.5,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 41 },
+        { "pais": "China", "sharePct": 19 },
+        { "pais": "Japón", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 11 },
+        { "pais": "Países Bajos", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "1106201000",
+      "nombreCorto": "Harina / polvo de maca",
+      "desc": "Harina, sémola y polvo de maca (Lepidium meyenii)",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 24.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 44 },
+        { "pais": "Países Bajos", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "Japón", "sharePct": 10 },
+        { "pais": "Canadá", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "1106302000",
+      "nombreCorto": "Harina / polvo de lúcuma",
+      "desc": "Harina, sémola y polvo de lúcuma (Lúcuma obovata)",
+      "av": "0%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 5.4,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 39 },
+        { "pais": "Países Bajos", "sharePct": 17 },
+        { "pais": "Reino Unido", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "Japón", "sharePct": 9 }
+      ]
+    },
+    {
+      "spn": "0901119000",
+      "nombreCorto": "Café en grano sin tostar",
+      "desc": "Café sin tostar, sin descafeinar (en grano)",
+      "av": "11%",
+      "tipo": "Fresco",
+      "fobMUSD": 1101.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 27 },
+        { "pais": "Alemania", "sharePct": 21 },
+        { "pais": "Bélgica", "sharePct": 12 },
+        { "pais": "Colombia", "sharePct": 9 },
+        { "pais": "Canadá", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0901211000",
+      "nombreCorto": "Café tostado en grano",
+      "desc": "Café tostado, sin descafeinar, en grano",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 8.6,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 43 },
+        { "pais": "Chile", "sharePct": 19 },
+        { "pais": "Alemania", "sharePct": 13 },
+        { "pais": "Japón", "sharePct": 10 },
+        { "pais": "Canadá", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "0901212000",
+      "nombreCorto": "Café tostado molido",
+      "desc": "Café tostado, sin descafeinar, molido",
+      "av": "11%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 6.2,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 48 },
+        { "pais": "Chile", "sharePct": 18 },
+        { "pais": "España", "sharePct": 12 },
+        { "pais": "Canadá", "sharePct": 9 },
+        { "pais": "Japón", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0904211090",
+      "nombreCorto": "Paprika seca entera",
+      "desc": "Paprika seca, sin triturar ni pulverizar",
+      "av": "0%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 112.0,
+      "destinos": [
+        { "pais": "México", "sharePct": 39 },
+        { "pais": "EE. UU.", "sharePct": 34 },
+        { "pais": "España", "sharePct": 18 },
+        { "pais": "Chile", "sharePct": 4 },
+        { "pais": "Países Bajos", "sharePct": 2 }
+      ]
+    },
+    {
+      "spn": "0904221000",
+      "nombreCorto": "Paprika triturada / molida",
+      "desc": "Paprika triturada o pulverizada",
+      "av": "0%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 18.5,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 42 },
+        { "pais": "España", "sharePct": 24 },
+        { "pais": "México", "sharePct": 18 },
+        { "pais": "Chile", "sharePct": 7 },
+        { "pais": "Países Bajos", "sharePct": 4 }
+      ]
+    },
+    {
+      "spn": "0910110000",
+      "nombreCorto": "Jengibre (kion) fresco",
+      "desc": "Jengibre (kion) sin triturar ni pulverizar",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 115.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 48 },
+        { "pais": "Países Bajos", "sharePct": 27 },
+        { "pais": "España", "sharePct": 8 },
+        { "pais": "Canadá", "sharePct": 6 },
+        { "pais": "Alemania", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "0910120000",
+      "nombreCorto": "Jengibre (kion) en polvo",
+      "desc": "Jengibre (kion) triturado o pulverizado",
+      "av": "0%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 9.8,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 45 },
+        { "pais": "Países Bajos", "sharePct": 19 },
+        { "pais": "Alemania", "sharePct": 14 },
+        { "pais": "Canadá", "sharePct": 10 },
+        { "pais": "Reino Unido", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "0910300000",
+      "nombreCorto": "Cúrcuma (palillo)",
+      "desc": "Cúrcuma (palillo)",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 11.4,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 39 },
+        { "pais": "EE. UU.", "sharePct": 31 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "España", "sharePct": 8 },
+        { "pais": "Canadá", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "1008509000",
+      "nombreCorto": "Quinua en grano",
+      "desc": "Quinua (Chenopodium quinoa), excepto para siembra",
+      "av": "6%",
+      "tipo": "Fresco",
+      "fobMUSD": 133.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 39 },
+        { "pais": "Países Bajos", "sharePct": 11 },
+        { "pais": "Canadá", "sharePct": 9 },
+        { "pais": "Reino Unido", "sharePct": 7 },
+        { "pais": "España", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "1801001900",
+      "nombreCorto": "Cacao en grano crudo",
+      "desc": "Cacao en grano, crudo (excepto para siembra)",
+      "av": "0%",
+      "tipo": "Fresco",
+      "fobMUSD": 740.0,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 26 },
+        { "pais": "EE. UU.", "sharePct": 22 },
+        { "pais": "Bélgica", "sharePct": 14 },
+        { "pais": "Italia", "sharePct": 11 },
+        { "pais": "España", "sharePct": 7 }
+      ]
+    },
+    {
+      "spn": "1805000000",
+      "nombreCorto": "Cacao en polvo sin azúcar",
+      "desc": "Cacao en polvo sin adición de azúcar ni edulcorante",
+      "av": "0%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 52.0,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 35 },
+        { "pais": "Países Bajos", "sharePct": 18 },
+        { "pais": "Chile", "sharePct": 14 },
+        { "pais": "Alemania", "sharePct": 11 },
+        { "pais": "Reino Unido", "sharePct": 8 }
+      ]
+    },
+    {
+      "spn": "2009892000",
+      "nombreCorto": "Jugo de maracuyá",
+      "desc": "Jugo de maracuyá (Passiflora edulis)",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 46.0,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 49 },
+        { "pais": "EE. UU.", "sharePct": 21 },
+        { "pais": "Chile", "sharePct": 9 },
+        { "pais": "Alemania", "sharePct": 8 },
+        { "pais": "Francia", "sharePct": 5 }
+      ]
+    },
+    {
+      "spn": "2009894000",
+      "nombreCorto": "Jugo de mango",
+      "desc": "Jugo de mango",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 16.5,
+      "destinos": [
+        { "pais": "Países Bajos", "sharePct": 34 },
+        { "pais": "EE. UU.", "sharePct": 29 },
+        { "pais": "Chile", "sharePct": 15 },
+        { "pais": "Reino Unido", "sharePct": 9 },
+        { "pais": "Canadá", "sharePct": 6 }
+      ]
+    },
+    {
+      "spn": "2009895000",
+      "nombreCorto": "Jugo de camu camu",
+      "desc": "Jugo de camu camu (Myrciaria dubia)",
+      "av": "6%",
+      "tipo": "Valor Agregado",
+      "fobMUSD": 2.3,
+      "destinos": [
+        { "pais": "EE. UU.", "sharePct": 44 },
+        { "pais": "Japón", "sharePct": 24 },
+        { "pais": "Alemania", "sharePct": 12 },
+        { "pais": "Países Bajos", "sharePct": 9 },
+        { "pais": "Canadá", "sharePct": 6 }
+      ]
+    }
+  ]
+}
