@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroExport Hub – RS ECONOMICS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for clean geometric branding -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        rs: {
+                            white: '#FFFFFF',
+                            cream: '#F2EFE9',
+                            coral: '#E09778',
+                            coralDark: '#cc7f5f',
+                            slate: '#36454F',
+                            anthracite: '#2E353B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* === Base & Ambient Palette === */
+        :root {
+            --rs-white: #FFFFFF;
+            --rs-cream: #F2EFE9;
+            --rs-coral: #E09778;
+            --rs-slate: #36454F;
+            --rs-anthracite: #2E353B;
+        }
+
+        body {
+            background: linear-gradient(135deg, #F2EFE9 0%, #eae5dc 45%, #f5f2ed 100%);
+            color: var(--rs-anthracite);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* === Floating Ambient Bubbles / Orbs === */
+        .bubble-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(2px);
+            will-change: transform;
+        }
+
+        .orb-1 {
+            width: 380px;
+            height: 380px;
+            top: -90px;
+            left: -80px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(224, 151, 120, 0.34) 55%, rgba(224, 151, 120, 0.08) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            animation: floatSlow 18s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 460px;
+            height: 460px;
+            top: 18%;
+            right: -140px;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.72), rgba(54, 69, 79, 0.16) 58%, rgba(54, 69, 79, 0.04) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: floatReverse 22s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 280px;
+            height: 280px;
+            bottom: 8%;
+            left: 6%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.88), rgba(224, 151, 120, 0.25) 60%, rgba(242, 239, 233, 0.05) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: floatMedium 16s ease-in-out infinite;
+        }
+
+        .orb-4 {
+            width: 190px;
+            height: 190px;
+            top: 52%;
+            left: 42%;
+            background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.9), rgba(224, 151, 120, 0.18) 65%, transparent 100%);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            animation: floatSlow 20s ease-in-out infinite reverse;
+        }
+
+        .orb-5 {
+            width: 320px;
+            height: 320px;
+            bottom: -100px;
+            right: 12%;
+            background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.78), rgba(46, 53, 59, 0.14) 55%, rgba(46, 53, 59, 0.02) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            animation: floatMedium 24s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(22px, 28px) scale(1.04); }
+        }
+        @keyframes floatReverse {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(-28px, -22px) scale(1.03); }
+        }
+        @keyframes floatMedium {
+            0%, 100% { transform: translate(0px, 0px) scale(1); }
+            50% { transform: translate(16px, -24px) scale(1.06); }
+        }
+
+        /* === Glassmorphism Surfaces === */
+        .glass-header {
+            background: rgba(46, 53, 59, 0.86);
+            backdrop-filter: blur(20px) saturate(145%);
+            -webkit-backdrop-filter: blur(20px) saturate(145%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 10px 30px -10px rgba(46, 53, 59, 0.35);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.68);
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 12px 32px -8px rgba(46, 53, 59, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+        }
+
+        .glass-secondary {
+            background: rgba(242, 239, 233, 0.56);
+            backdrop-filter: blur(14px) saturate(130%);
+            -webkit-backdrop-filter: blur(14px) saturate(130%);
+            border: 1px solid rgba(255, 255, 255, 0.72);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border-radius: 18px;
+        }
+
+        .glass-dark-card {
+            background: linear-gradient(145deg, rgba(46, 53, 59, 0.90), rgba(54, 69, 79, 0.84));
+            backdrop-filter: blur(18px) saturate(140%);
+            -webkit-backdrop-filter: blur(18px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 16px 36px -10px rgba(46, 53, 59, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+        }
+
+        .glass-input {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(54, 69, 79, 0.16);
+            box-shadow: inset 0 1px 2px rgba(46, 53, 59, 0.04);
+            transition: all 0.2s ease;
+        }
+        .glass-input:focus {
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #E09778;
+            box-shadow: 0 0 0 3px rgba(224, 151, 120, 0.28);
+            outline: none;
+        }
+
+        .glass-link-card {
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 6px 18px -6px rgba(46, 53, 59, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+        .glass-link-card:hover {
+            transform: translateY(-3px);
+            background: rgba(255, 255, 255, 0.88);
+            border-color: rgba(224, 151, 120, 0.65);
+            box-shadow: 0 14px 28px -8px rgba(46, 53, 59, 0.14), 0 0 0 1px rgba(224, 151, 120, 0.25);
+        }
+
+        .btn-coral {
+            background: linear-gradient(135deg, #E09778 0%, #d48260 100%);
+            color: #FFFFFF;
+            box-shadow: 0 8px 20px -6px rgba(224, 151, 120, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transition: all 0.2s ease;
+        }
+        .btn-coral:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 24px -6px rgba(224, 151, 120, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        }
+
+        .btn-slate {
+            background: rgba(54, 69, 79, 0.88);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 6px 16px -6px rgba(46, 53, 59, 0.35);
+            transition: all 0.2s ease;
+        }
+        .btn-slate:hover {
+            background: #2E353B;
+            transform: translateY(-1px);
+        }
+
+        .tab-pill {
+            background: rgba(255, 255, 255, 0.12);
+            color: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: all 0.22s ease;
+        }
+        .tab-pill:hover {
+            background: rgba(255, 255, 255, 0.22);
+            color: #FFFFFF;
+        }
+        .tab-pill.active {
+            background: #E09778;
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 6px 18px -4px rgba(224, 151, 120, 0.65);
+        }
+
+        .progress-bar-fill {
+            transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Autocomplete dropdown */
+        .dropdown-glass {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 18px 40px -12px rgba(46, 53, 59, 0.22);
+        }
+
+        /* Toast animation */
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .toast-animate {
+            animation: slideUp 0.28s ease-out forwards;
+        }
+
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(242, 239, 233, 0.6); }
+        ::-webkit-scrollbar-thumb { background: rgba(54, 69, 79, 0.35); border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(224, 151, 120, 0.75); }
+    </style>
+</head>
+<body class="font-sans antialiased relative flex flex-col">
+
+    <!-- Ambient Floating Bubble Background -->
+    <div class="bubble-canvas" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+    </div>
+
+    <!-- Sticky Frosted Dark Glass Header -->
+    <header class="glass-header text-white sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row justify-between items-center gap-3">
+            <!-- Brand: Exact Inline SVG RS ECONOMICS Logo -->
+            <div class="flex items-center gap-4">
+                <div class="bg-[#2E353B]/90 border border-white/15 rounded-2xl px-3.5 py-2 shadow-inner flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 185 88" class="h-10 w-auto block" role="img" aria-label="RS ECONOMICS">
+                        <!-- Bold geometric lowercase 'r' tightly sweeping into 's' -->
+                        <path fill="#FFFFFF" d="M 8 18 H 32 V 30 C 37 20 47 16 61 16 L 61 32 C 47 32 35 37 32 49 V 76 H 8 Z"/>
+                        <!-- Thin curved cutout implied by tight pairing with 's' -->
+                        <path fill="#FFFFFF" d="M 103 28 C 96 22 87 20 79 22 C 72 24 68 27 68 31 C 68 36 74 38 87 40 C 103 43 114 48 114 61 C 114 73 102 80 83 80 C 68 80 56 76 47 68 L 57 54 C 65 60 74 63 83 63 C 90 63 94 61 94 57 C 94 53 89 51 77 49 C 61 46 49 41 49 28 C 49 16 61 8 81 8 C 94 8 106 11 114 17 Z"/>
+                        <!-- Vertical 'economics' text rotated -90deg immediately right of 's' -->
+                        <g transform="translate(134, 76) rotate(-90)">
+                            <text x="0" y="0" fill="#FFFFFF" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="13.5" letter-spacing="0.4">economics</text>
+                        </g>
+                    </svg>
+                </div>
+                <div class="border-l border-white/20 pl-3.5">
+                    <h1 class="text-base sm:text-lg font-display font-bold tracking-tight leading-none text-white">
+                        AgroExport <span class="text-rs-coral">Hub</span>
+                    </h1>
+                    <p class="text-[11px] text-white/70 mt-1">Centro de Control · International Business Plan</p>
+                </div>
+            </div>
+
+            <!-- Glass Pill Navigation Tabs -->
+            <nav class="flex flex-wrap items-center justify-center gap-2" aria-label="Módulos principales">
+                <button onclick="switchTab('hub')" id="tabBtn-hub" class="tab-pill active rounded-full px-4 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-layer-group"></i> Panel & Arancel
+                </button>
+                <button onclick="switchTab('imd')" id="tabBtn-imd" class="tab-pill rounded-full px-4 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-globe"></i> Comparativa IMD
+                </button>
+                <button onclick="switchTab('calc')" id="tabBtn-calc" class="tab-pill rounded-full px-4 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-chart-line"></i> Demanda & Brecha
+                </button>
+                <button onclick="switchTab('check')" id="tabBtn-check" class="tab-pill rounded-full px-4 py-2 text-xs font-semibold flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-list-check"></i> Checklist (<span id="navProgressPct">0%</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 flex-grow">
+
+        <!-- ==================== TAB 1: PANEL & ARANCEL 2022 ==================== -->
+        <div id="tab-hub" class="space-y-6">
+
+            <!-- Product & Tariff Search Card -->
+            <section class="glass-card p-5 sm:p-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                    <div>
+                        <h2 class="text-base sm:text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                            </span>
+                            Buscador del Arancel de Aduanas del Perú 2022
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Base de <strong>47 subpartidas agroexportadoras reales</strong> (D.S. N° 404-2021-EF). Busca por nombre o código para autocompletar todo el panel.
+                        </p>
+                    </div>
+                    <!-- Quick Pills -->
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="selectPartidaByCode('0810905000', 'España')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Aguaymanto
+                        </button>
+                        <button onclick="selectPartidaByCode('0804400000', 'Países Bajos')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Palta Hass
+                        </button>
+                        <button onclick="selectPartidaByCode('0810400000', 'EE. UU.')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Arándano
+                        </button>
+                        <button onclick="selectPartidaByCode('0811909100', 'Canadá')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Mango Congelado
+                        </button>
+                        <button onclick="selectPartidaByCode('0901119000', 'EE. UU.')" class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/75 hover:bg-rs-coral hover:text-white border border-white/80 text-rs-slate transition cursor-pointer shadow-sm">
+                            Café
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Autocomplete Bar -->
+                <div class="relative mb-5">
+                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-rs-slate/50 text-sm"></i>
+                    <input type="text" id="tariffSearch" autocomplete="off"
+                        placeholder="Escribe un producto o partida (ej. aguaymanto, 0804, quinua, cacao, espárrago, lúcuma, paprika...)"
+                        oninput="filterTariffDropdown()" onfocus="filterTariffDropdown()"
+                        class="glass-input w-full rounded-2xl pl-11 pr-4 py-3 text-sm font-medium text-rs-anthracite placeholder:text-rs-slate/50">
+                    <div id="tariffDropdown" class="dropdown-glass hidden absolute left-0 right-0 mt-2 rounded-2xl max-h-64 overflow-y-auto z-30 divide-y divide-rs-slate/10"></div>
+                </div>
+
+                <!-- Active Product Parameters -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                    <div class="lg:col-span-2">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">Producto Seleccionado</label>
+                        <input type="text" id="inputProducto" value="Uchuvas (aguaymanto, uvillas) (Physalis peruviana) frescas" oninput="updateDashboard()"
+                            class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold text-rs-anthracite">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">SPN (10 dígitos)</label>
+                        <div class="relative">
+                            <input type="text" id="inputPartida" value="0810905000" maxlength="10" oninput="sanitizePartida(); updateDashboard();"
+                                class="glass-input w-full rounded-xl pl-3 pr-14 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                            <span id="badgeSA" class="absolute right-2 top-2 text-[10px] font-bold bg-rs-slate text-white px-1.5 py-1 rounded-lg">081090</span>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">Categoría</label>
+                        <select id="selectTipo" onchange="updateDashboard()" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-rs-anthracite cursor-pointer">
+                            <option value="Fresco" selected>Agro Fresco</option>
+                            <option value="Valor Agregado">Valor Agregado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-rs-slate/70 mb-1.5">País Destino</label>
+                        <select id="selectPais" onchange="updateDashboard()" class="glass-input w-full rounded-xl px-3 py-2.5 text-sm font-semibold text-rs-anthracite cursor-pointer">
+                            <option value="España" selected>🇪🇸 España (UE)</option>
+                            <option value="Países Bajos">🇳🇱 Países Bajos (UE)</option>
+                            <option value="EE. UU.">🇺🇸 Estados Unidos</option>
+                            <option value="Canadá">🇨🇦 Canadá</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Live Tariff Badge Strip -->
+                <div class="mt-4 flex flex-wrap items-center gap-2.5 pt-3.5 border-t border-white/60 text-xs">
+                    <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
+                        Ad Valorem Perú (A/V): <strong id="lblAV" class="text-rs-coralDark">6%</strong>
+                    </span>
+                    <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
+                        Subpartida SA (6 díg.): <strong id="lblHS6" class="font-mono text-rs-slate">081090</strong>
+                    </span>
+                    <span class="glass-secondary px-3 py-1.5 rounded-full font-semibold text-rs-anthracite">
+                        Capítulo: <strong id="lblCap" class="text-rs-slate">Cap. 08</strong>
+                    </span>
+                    <button onclick="copyPartida()" class="ml-auto text-xs font-semibold text-rs-slate hover:text-rs-coralDark bg-white/70 border border-white/90 px-3 py-1.5 rounded-full transition cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i> Copiar SPN
+                    </button>
+                </div>
+            </section>
+
+            <!-- Dynamic Links & PESTEL AI Generator -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Dynamic Direct Links -->
+                <section class="lg:col-span-2 glass-card p-5 sm:p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                        <div>
+                            <h2 class="text-base sm:text-lg font-display font-bold text-rs-anthracite flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-rs-coral"></i>
+                                Accesos Directos Dinámicos
+                            </h2>
+                            <p class="text-xs text-rs-slate/75 mt-0.5">
+                                Enlaces listos para <strong id="lblResumenPartida" class="font-mono text-rs-anthracite">0810905000</strong> hacia <strong id="lblResumenPais" class="text-rs-anthracite">España</strong>.
+                            </p>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-rs-coral/15 text-rs-coralDark border border-rs-coral/30 self-start">
+                            Live Sync
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <a href="http://www.aduanet.gob.pe/itarancel/arancelS01Alias" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-rs-anthracite text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    SUNAT Aduanas
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p class="text-xs text-rs-slate/75 mt-0.5">Aranceles, gravámenes y restricciones.</p>
+                                <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
+                                    SPN: <span class="js-spn10">0810905000</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a href="https://exportemos.pe/" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-rs-slate text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-chart-column"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    Exportemos.pe (PromPerú)
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p class="text-xs text-rs-slate/75 mt-0.5">Ranking de mercados y exportadores.</p>
+                                <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
+                                    Partida: <span class="js-spn10">0810905000</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.trademap.org/Index.aspx" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-rs-coral text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-earth-americas"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    Trade Map (ITC)
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p class="text-xs text-rs-slate/75 mt-0.5">Demanda mundial y diversificación.</p>
+                                <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-coralDark bg-rs-coral/15 px-2 py-0.5 rounded-lg">
+                                    SA: <span class="js-hs6">081090</span>
+                                </span>
+                            </div>
+                        </a>
+
+                        <a href="https://trade.ec.europa.eu/access-to-markets/es/home" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-rs-slate text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-file-shield"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    Access2Markets (UE)
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p class="text-xs text-rs-slate/75 mt-0.5">Aranceles preferenciales TLC y reglas.</p>
+                                <span class="inline-block mt-2 text-[11px] font-mono font-bold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
+                                    HS: <span class="js-hs6">081090</span> · PE → UE
+                                </span>
+                            </div>
+                        </a>
+
+                        <a href="https://www.gob.pe/senasa" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-rs-anthracite text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-leaf"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    SENASA Perú
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p class="text-xs text-rs-slate/75 mt-0.5">Requisitos fitosanitarios y protocolos.</p>
+                                <span id="lblSenasaNota" class="inline-block mt-2 text-[11px] font-semibold text-rs-slate bg-rs-cream/80 px-2 py-0.5 rounded-lg">
+                                    Protocolo fitosanitario fresco
+                                </span>
+                            </div>
+                        </a>
+
+                        <a id="linkRegulacionDestino" href="https://www.efsa.europa.eu/es" target="_blank" rel="noopener noreferrer"
+                            class="glass-link-card rounded-2xl p-4 flex items-start gap-3.5 border-rs-coral/35">
+                            <div class="w-10 h-10 rounded-xl bg-rs-coral text-white flex items-center justify-center shrink-0 shadow">
+                                <i class="fa-solid fa-scale-balanced"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="text-sm font-bold text-rs-anthracite flex items-center justify-between">
+                                    <span id="lblRegTitulo">EFSA / RASFF (UE)</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-rs-slate/40"></i>
+                                </h3>
+                                <p id="lblRegDesc" class="text-xs text-rs-slate/75 mt-0.5">LMRs, Novel Foods y alertas en frontera.</p>
+                                <span id="lblRegBadge" class="inline-block mt-2 text-[11px] font-bold text-rs-coralDark bg-rs-coral/15 px-2 py-0.5 rounded-lg">
+                                    Unión Europea
+                                </span>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- Dark Glass PESTEL Prompt Generator -->
+                <section class="glass-dark-card text-white p-6 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-36 h-36 bg-rs-coral/25 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="relative z-10">
+                        <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rs-coral bg-rs-coral/15 border border-rs-coral/30 px-3 py-1 rounded-full mb-4">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Acelerador IA
+                        </span>
+                        <h3 class="text-xl font-display font-bold leading-snug">Generador de Prompt PESTEL Agro</h3>
+                        <p class="text-xs text-white/75 mt-2 leading-relaxed">
+                            Genera un prompt profesional adaptado a <strong id="lblPromptProducto" class="text-white">Aguaymanto</strong> hacia <strong id="lblPromptPais" class="text-white">España</strong>, listo para pegar en ChatGPT o Gemini.
+                        </p>
+                        <div class="mt-4 p-3 rounded-xl bg-white/5 border border-white/10 text-[11px] text-white/70 font-mono leading-relaxed">
+                            Incluye: LMRs, EUDR, huella de carbono, certificaciones y barreras sanitarias de destino.
+                        </div>
+                    </div>
+                    <div class="relative z-10 mt-6 space-y-2.5">
+                        <button onclick="copyPestelPrompt()" class="btn-coral w-full font-bold py-3 px-4 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="fa-regular fa-copy"></i> Copiar Prompt PESTEL
+                        </button>
+                        <button onclick="switchTab('imd')" class="w-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold py-2.5 px-4 rounded-2xl text-xs flex items-center justify-center gap-2 transition cursor-pointer">
+                            <i class="fa-solid fa-globe"></i> Ir a Comparativa IMD de Países
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ==================== TAB 2: COMPETITIVIDAD GLOBAL IMD ==================== -->
+        <div id="tab-imd" class="hidden space-y-6">
+            <section class="glass-card p-5 sm:p-6">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h2 class="text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                                <i class="fa-solid fa-globe"></i>
+                            </span>
+                            Competitividad Global (IMD) & Matriz Comparativa Ponderada
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Consulta el ranking oficial y ajusta los pesos (suma 100%) y puntajes (1–5) para determinar matemáticamente el mejor mercado destino.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="https://www.imd.org/centers/wcc/world-competitiveness-center/rankings/world-competitiveness-ranking/compare-results/" target="_blank" rel="noopener noreferrer"
+                            class="btn-coral px-4 py-2 rounded-full text-xs font-bold flex items-center gap-2">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir Comparador IMD Oficial
+                        </a>
+                        <button onclick="loadIMDPreset('es-ca')" class="btn-slate px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+                            España vs Canadá
+                        </button>
+                        <button onclick="loadIMDPreset('us-nl')" class="btn-slate px-3.5 py-2 rounded-full text-xs font-semibold cursor-pointer">
+                            EE. UU. vs Países Bajos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Country Names & Winner Banner -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <label class="text-[11px] font-bold uppercase text-rs-slate/70 mb-1">País A</label>
+                        <input type="text" id="imdCountryA" value="Canadá" oninput="renderIMDTable()" class="glass-input rounded-xl px-3 py-2 text-sm font-bold text-rs-anthracite">
+                        <div class="mt-2 text-xs text-rs-slate">Puntaje Ponderado: <strong id="imdTotalA" class="text-lg text-rs-anthracite ml-1">4.24</strong></div>
+                    </div>
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <label class="text-[11px] font-bold uppercase text-rs-slate/70 mb-1">País B</label>
+                        <input type="text" id="imdCountryB" value="España" oninput="renderIMDTable()" class="glass-input rounded-xl px-3 py-2 text-sm font-bold text-rs-anthracite">
+                        <div class="mt-2 text-xs text-rs-slate">Puntaje Ponderado: <strong id="imdTotalB" class="text-lg text-rs-anthracite ml-1">4.40</strong></div>
+                    </div>
+                    <div class="glass-dark-card text-white p-4 flex flex-col justify-center items-center text-center">
+                        <span class="text-[10px] uppercase tracking-widest text-rs-coral font-bold">Mercado Recomendado</span>
+                        <div id="imdWinner" class="text-xl font-display font-extrabold mt-1">España</div>
+                        <span id="imdWeightSum" class="text-[11px] text-white/75 mt-1">Suma de pesos: 100%</span>
+                    </div>
+                </div>
+
+                <!-- Editable 15 Criteria Table -->
+                <div class="overflow-x-auto rounded-2xl border border-white/80 bg-white/50">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-rs-anthracite/90 text-white">
+                                <th class="py-3 px-4 font-semibold">Criterio Estratégico (15)</th>
+                                <th class="py-3 px-3 font-semibold text-center w-24">Peso (%)</th>
+                                <th class="py-3 px-3 font-semibold text-center w-24" id="thCountryA">Canadá (1-5)</th>
+                                <th class="py-3 px-3 font-semibold text-center w-24">Ponderado A</th>
+                                <th class="py-3 px-3 font-semibold text-center w-24" id="thCountryB">España (1-5)</th>
+                                <th class="py-3 px-3 font-semibold text-center w-24">Ponderado B</th>
+                            </tr>
+                        </thead>
+                        <tbody id="imdTableBody" class="divide-y divide-rs-slate/10"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== TAB 3: CALCULADORA SEGMENTADA DE DEMANDA Y BRECHA ==================== -->
+        <div id="tab-calc" class="hidden space-y-6">
+            <section class="glass-card p-5 sm:p-6">
+                <div class="mb-5">
+                    <h2 class="text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </span>
+                        Calculadora Segmentada de Demanda y Brecha
+                    </h2>
+                    <p class="text-xs text-rs-slate/80 mt-1">
+                        Aplica filtros de edad y nivel socioeconómico para estimar la población efectiva, demanda proyectada, brecha insatisfecha y meta de ventas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Población Potencial Total (Hab.)</label>
+                        <input type="number" id="calcPobPot" value="49871546" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Filtro Rango de Edad (%)</label>
+                        <input type="number" id="calcEdadPct" value="50" min="0" max="100" step="1" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Filtro NSE Medio-Alto (%)</label>
+                        <input type="number" id="calcNsePct" value="42" min="0" max="100" step="1" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Consumo Per Cápita (kg/hab/año)</label>
+                        <input type="number" id="calcConsumo" value="2.5" step="0.1" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">Oferta Actual Proyectada (t)</label>
+                        <input type="number" id="calcOferta" value="136" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                    <div class="glass-secondary p-4">
+                        <label class="block text-[11px] font-bold uppercase text-rs-slate/75 mb-1.5">% Participación Objetivo</label>
+                        <input type="number" id="calcPart" value="0.6" step="0.1" oninput="calculateGap()" class="glass-input w-full rounded-xl px-3.5 py-2.5 text-sm font-mono font-bold text-rs-anthracite">
+                    </div>
+                </div>
+
+                <!-- Results Strip -->
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-link-card rounded-2xl p-4 text-center">
+                        <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Población Efectiva</span>
+                        <span id="resPobEfec" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">10,473,025</span>
+                    </div>
+                    <div class="glass-link-card rounded-2xl p-4 text-center">
+                        <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Demanda Proyectada</span>
+                        <span id="resDemanda" class="block text-xl font-display font-extrabold text-rs-slate mt-1">26,182.6 t</span>
+                    </div>
+                    <div class="glass-link-card rounded-2xl p-4 text-center">
+                        <span class="block text-[11px] font-bold uppercase text-rs-slate/70">Brecha Demanda–Oferta</span>
+                        <span id="resBrecha" class="block text-xl font-display font-extrabold text-rs-anthracite mt-1">26,046.6 t</span>
+                    </div>
+                    <div class="glass-dark-card text-white p-4 text-center">
+                        <span class="block text-[11px] font-bold uppercase text-rs-coral">Meta de Ventas</span>
+                        <span id="resMeta" class="block text-xl font-display font-extrabold text-white mt-1">156.3 t</span>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== TAB 4: CHECKLIST 4 FASES / 12 PASOS ==================== -->
+        <div id="tab-check" class="hidden space-y-6">
+            <section class="glass-card p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-display font-bold text-rs-anthracite flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-full bg-rs-coral/20 text-rs-coralDark flex items-center justify-center">
+                                <i class="fa-solid fa-list-check"></i>
+                            </span>
+                            Checklist del Plan Internacional (4 Fases · 12 Pasos)
+                        </h2>
+                        <p class="text-xs text-rs-slate/80 mt-1">
+                            Tu progreso se guarda automáticamente en el navegador (<code class="font-mono">localStorage</code>). Enfoque actual: <strong id="lblTipoChecklist" class="text-rs-coralDark">Agro Fresco</strong>.
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                        <div class="w-full sm:w-56">
+                            <div class="flex justify-between text-xs font-bold mb-1">
+                                <span class="text-rs-slate">Avance</span>
+                                <span id="progressText" class="text-rs-coralDark">0% (0/12)</span>
+                            </div>
+                            <div class="w-full bg-white/70 border border-white/80 rounded-full h-3 overflow-hidden shadow-inner">
+                                <div id="progressBar" class="progress-bar-fill bg-rs-coral h-3 rounded-full" style="width: 0%;"></div>
+                            </div>
+                        </div>
+                        <button onclick="resetProgress()" class="btn-slate px-3 py-2 rounded-xl text-xs font-semibold shrink-0 cursor-pointer" title="Reiniciar checklist">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Phase 1 -->
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <div class="flex items-center gap-2.5 mb-3 pb-2 border-b border-rs-slate/10">
+                            <span class="w-6 h-6 rounded-full bg-rs-anthracite text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wide text-rs-anthracite">Diagnóstico y Preselección</h3>
+                        </div>
+                        <div class="space-y-2 text-xs text-rs-slate">
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s1" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">01.</strong> Ficha de Producto y Partida Arancelaria</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s2" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">02.</strong> Inteligencia Comercial (Trade Map / SUNAT)</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s3" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">03.</strong> Matriz Ponderada de Selección de Mercado</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <div class="flex items-center gap-2.5 mb-3 pb-2 border-b border-rs-slate/10">
+                            <span class="w-6 h-6 rounded-full bg-rs-slate text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wide text-rs-anthracite">Validación y Diferenciación</h3>
+                        </div>
+                        <div class="space-y-2 text-xs text-rs-slate">
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s4" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">04.</strong> PESTEL Ejecutivo Agro (LMRs, EUDR, barreras)</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s5" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">05.</strong> 5 Fuerzas de Porter y Rivalidad</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s6" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">06.</strong> Curva de Valor y Estrategia de Innovación</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <div class="flex items-center gap-2.5 mb-3 pb-2 border-b border-rs-slate/10">
+                            <span class="w-6 h-6 rounded-full bg-rs-coral text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wide text-rs-anthracite">Diseño Operativo</h3>
+                        </div>
+                        <div class="space-y-2 text-xs text-rs-slate">
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s7" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">07.</strong> Cuantificación de Demanda y Brecha</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s8" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span>
+                                    <strong class="text-rs-anthracite">08.</strong> Cadena de Valor Agro:
+                                    <span id="lblStep8Detail" class="block text-[11px] font-semibold text-rs-coralDark mt-0.5">Acopio, poscosecha y cadena de frío</span>
+                                </span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s9" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">09.</strong> Modelo Lean Canvas Exportador</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Phase 4 -->
+                    <div class="glass-secondary p-4 flex flex-col">
+                        <div class="flex items-center gap-2.5 mb-3 pb-2 border-b border-rs-slate/10">
+                            <span class="w-6 h-6 rounded-full bg-rs-anthracite text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <h3 class="text-xs font-bold uppercase tracking-wide text-rs-anthracite">Finanzas, Riesgos y BSC</h3>
+                        </div>
+                        <div class="space-y-2 text-xs text-rs-slate">
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s10" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">10.</strong> Estructura de Inversión y Costos por Lote</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s11" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">11.</strong> Flujo de Caja (VAN, TIR) y Sensibilidad</span>
+                            </label>
+                            <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white/70 cursor-pointer transition">
+                                <input type="checkbox" data-id="s12" class="task-check mt-0.5 w-4 h-4 accent-[#E09778] rounded cursor-pointer" onchange="saveAndUpdateProgress()">
+                                <span><strong class="text-rs-anthracite">12.</strong> Plan de Riesgos y Cuadro de Mando (KPIs)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer with subtle RS ECONOMICS watermark -->
+    <footer class="relative z-10 mt-8 py-5 border-t border-white/50 bg-white/30 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center text-xs text-rs-slate gap-2">
+            <span class="font-semibold text-rs-anthracite">RS ECONOMICS · AgroExport Hub</span>
+            <span>Arancel de Aduanas del Perú 2022 (D.S. N° 404-2021-EF) · IMD World Competitiveness</span>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden">
+        <div class="toast-animate glass-dark-card text-white px-4 py-3 rounded-2xl flex items-center gap-3 text-sm font-medium">
+            <i class="fa-solid fa-circle-check text-rs-coral text-lg"></i>
+            <span id="toastMsg">Listo</span>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. REAL PERUVIAN TARIFF DATABASE (Arancel 2022 - 47 items)
+        // ============================================================
+        const ARANCEL_DB = [
+            { spn: '0810905000', desc: 'Uchuvas (aguaymanto, uvillas) (Physalis peruviana) frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0813400000', desc: 'Las demás frutas u otros frutos secos (incluye aguaymanto deshidratado)', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0813500000', desc: 'Mezclas de frutas u otros frutos secos', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0804400000', desc: 'Aguacates (paltas), frescos o secos', av: '6%', tipo: 'Fresco' },
+            { spn: '0810400000', desc: 'Arándanos rojos, mirtilos y demás frutos del género Vaccinium', av: '6%', tipo: 'Fresco' },
+            { spn: '0804502000', desc: 'Mangos y mangostanes, frescos o secos', av: '6%', tipo: 'Fresco' },
+            { spn: '0811909100', desc: 'Mango (Mangifera indica L.) congelado', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909200', desc: 'Camu Camu (Myrciaria dubia) congelado', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909300', desc: 'Lúcuma (Lúcuma obovata) congelada', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909400', desc: 'Maracuyá (parchita) (Passiflora edulis) congelado', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909500', desc: 'Guanábana (Annona muricata) congelada', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909600', desc: 'Papaya congelada', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0811909900', desc: 'Las demás frutas u otros frutos congelados', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0806100000', desc: 'Uvas frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0806200000', desc: 'Uvas secas, incluidas las pasas', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0803901100', desc: 'Bananas frescas tipo cavendish valery', av: '6%', tipo: 'Fresco' },
+            { spn: '0803101000', desc: 'Plátanos (plantains) frescos', av: '6%', tipo: 'Fresco' },
+            { spn: '0805210000', desc: 'Mandarinas (incluidas tangerinas y satsumas) frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0805502200', desc: 'Lima Tahití (limón Tahití) (Citrus latifolia)', av: '6%', tipo: 'Fresco' },
+            { spn: '0805502100', desc: 'Limón (limón sutil, común, criollo) (Citrus aurantifolia)', av: '6%', tipo: 'Fresco' },
+            { spn: '0810901000', desc: 'Granadilla, maracuyá y demás frutas de la pasión frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0810902000', desc: 'Chirimoya, guanábana y demás anonas frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0810904000', desc: 'Pitahayas (Cereus spp.) frescas', av: '6%', tipo: 'Fresco' },
+            { spn: '0801220000', desc: 'Nueces del Brasil (castaña amazónica) sin cáscara', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0801210000', desc: 'Nueces del Brasil con cáscara', av: '6%', tipo: 'Fresco' },
+            { spn: '0709200000', desc: 'Espárragos frescos o refrigerados', av: '0%', tipo: 'Fresco' },
+            { spn: '0710801000', desc: 'Espárragos congelados', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '2005600000', desc: 'Espárragos preparados o conservados (en frasco/lata)', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0709910000', desc: 'Alcachofas (alcauciles) frescas o refrigeradas', av: '0%', tipo: 'Fresco' },
+            { spn: '2005991000', desc: 'Alcachofas preparadas o conservadas', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '0703100000', desc: 'Cebollas y chalotes frescos o refrigerados', av: '6%', tipo: 'Fresco' },
+            { spn: '0703209000', desc: 'Ajos frescos o refrigerados (excepto para siembra)', av: '6%', tipo: 'Fresco' },
+            { spn: '0714901000', desc: 'Maca (Lepidium meyenii) fresca, refrigerada o seca', av: '0%', tipo: 'Fresco' },
+            { spn: '1106201000', desc: 'Harina, sémola y polvo de maca (Lepidium meyenii)', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '1106302000', desc: 'Harina, sémola y polvo de lúcuma (Lúcuma obovata)', av: '0%', tipo: 'Valor Agregado' },
+            { spn: '0901119000', desc: 'Café sin tostar, sin descafeinar (en grano)', av: '11%', tipo: 'Fresco' },
+            { spn: '0901211000', desc: 'Café tostado, sin descafeinar, en grano', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0901212000', desc: 'Café tostado, sin descafeinar, molido', av: '11%', tipo: 'Valor Agregado' },
+            { spn: '0904211090', desc: 'Paprika seca, sin triturar ni pulverizar', av: '0%', tipo: 'Valor Agregado' },
+            { spn: '0904221000', desc: 'Paprika triturada o pulverizada', av: '0%', tipo: 'Valor Agregado' },
+            { spn: '0910110000', desc: 'Jengibre (kion) sin triturar ni pulverizar', av: '0%', tipo: 'Fresco' },
+            { spn: '0910120000', desc: 'Jengibre (kion) triturado o pulverizado', av: '0%', tipo: 'Valor Agregado' },
+            { spn: '0910300000', desc: 'Cúrcuma (palillo)', av: '0%', tipo: 'Fresco' },
+            { spn: '1008509000', desc: 'Quinua (Chenopodium quinoa), excepto para siembra', av: '6%', tipo: 'Fresco' },
+            { spn: '1801001900', desc: 'Cacao en grano, crudo (excepto para siembra)', av: '0%', tipo: 'Fresco' },
+            { spn: '1805000000', desc: 'Cacao en polvo sin adición de azúcar ni edulcorante', av: '0%', tipo: 'Valor Agregado' },
+            { spn: '2009892000', desc: 'Jugo de maracuyá (Passiflora edulis)', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '2009894000', desc: 'Jugo de mango', av: '6%', tipo: 'Valor Agregado' },
+            { spn: '2009895000', desc: 'Jugo de camu camu (Myrciaria dubia)', av: '6%', tipo: 'Valor Agregado' }
+        ];
+
+        const DESTINO_DATA = {
+            'España': { titulo: 'EFSA / RASFF (UE)', desc: 'LMRs, Novel Foods y alertas en frontera UE.', url: 'https://www.efsa.europa.eu/es', badge: 'Unión Europea' },
+            'Países Bajos': { titulo: 'EFSA / RASFF (UE)', desc: 'LMRs, EUDR y alertas en Róterdam (UE).', url: 'https://www.efsa.europa.eu/es', badge: 'Unión Europea' },
+            'EE. UU.': { titulo: 'FDA / FSMA (EE. UU.)', desc: 'Inocuidad alimentaria, registro FDA y controles.', url: 'https://www.fda.gov/food', badge: 'Estados Unidos' },
+            'Canadá': { titulo: 'CFIA (Canadá)', desc: 'Salubridad de alimentos importados en Canadá.', url: 'https://inspection.canada.ca/', badge: 'Canadá' }
+        };
+
+        // ============================================================
+        // 2. IMD WEIGHTED MATRIX DATA (15 Strategic Criteria)
+        // ============================================================
+        let IMD_CRITERIA = [
+            { name: '1. Crecimiento del PBI', weight: 8, a: 3, b: 4 },
+            { name: '2. Demanda por nuestro producto', weight: 12, a: 3, b: 5 },
+            { name: '3. Competitividad global (IMD)', weight: 7, a: 4, b: 2 },
+            { name: '4. Doing Business Index', weight: 7, a: 4, b: 4 },
+            { name: '5. Trámites administrativos', weight: 6, a: 4, b: 5 },
+            { name: '6. Acceso a infraestructura logística', weight: 6, a: 5, b: 4 },
+            { name: '7. Índice de innovación global', weight: 6, a: 4, b: 5 },
+            { name: '8. Nivel de educación', weight: 8, a: 3, b: 5 },
+            { name: '9. Fuerza laboral y desempleo', weight: 10, a: 5, b: 4 },
+            { name: '10. Índices macroeconómicos estables', weight: 5, a: 3, b: 5 },
+            { name: '11. Apertura al comercio exterior (TLC)', weight: 5, a: 3, b: 5 },
+            { name: '12. Entorno regulatorio y legal', weight: 4, a: 4, b: 2 },
+            { name: '13. Índice de desarrollo humano (IDH)', weight: 7, a: 3, b: 3 },
+            { name: '14. Acceso a capital y financiamiento', weight: 4, a: 4, b: 2 },
+            { name: '15. Sostenibilidad y medioambiente', weight: 5, a: 5, b: 5 }
+        ];
+
+        function loadIMDPreset(preset) {
+            if (preset === 'es-ca') {
+                document.getElementById('imdCountryA').value = 'Canadá';
+                document.getElementById('imdCountryB').value = 'España';
+                const vals = [
+                    [8,3,4],[12,3,5],[7,4,2],[7,4,4],[6,4,5],[6,5,4],[6,4,5],
+                    [8,3,5],[10,5,4],[5,3,5],[5,3,5],[4,4,2],[7,3,3],[4,4,2],[5,5,5]
+                ];
+                IMD_CRITERIA.forEach((c, i) => { c.weight = vals[i][0]; c.a = vals[i][1]; c.b = vals[i][2]; });
+            } else {
+                document.getElementById('imdCountryA').value = 'EE. UU.';
+                document.getElementById('imdCountryB').value = 'Países Bajos';
+                const vals = [
+                    [8,4,3],[12,5,5],[7,5,4],[7,4,4],[6,4,5],[6,5,5],[6,5,5],
+                    [8,4,5],[10,4,4],[5,4,4],[5,5,5],[4,3,4],[7,4,5],[4,5,4],[5,4,5]
+                ];
+                IMD_CRITERIA.forEach((c, i) => { c.weight = vals[i][0]; c.a = vals[i][1]; c.b = vals[i][2]; });
+            }
+            renderIMDTable();
+            showToast('Preset IMD actualizado');
+        }
+
+        function renderIMDTable() {
+            const nameA = document.getElementById('imdCountryA').value.trim() || 'País A';
+            const nameB = document.getElementById('imdCountryB').value.trim() || 'País B';
+            document.getElementById('thCountryA').textContent = `${nameA} (1-5)`;
+            document.getElementById('thCountryB').textContent = `${nameB} (1-5)`;
+
+            const tbody = document.getElementById('imdTableBody');
+            tbody.innerHTML = '';
+
+            let totalWeight = 0, totalA = 0, totalB = 0;
+
+            IMD_CRITERIA.forEach((c, idx) => {
+                const w = Number(c.weight) || 0;
+                const a = Math.min(5, Math.max(1, Number(c.a) || 1));
+                const b = Math.min(5, Math.max(1, Number(c.b) || 1));
+                const pA = (w / 100) * a;
+                const pB = (w / 100) * b;
+                totalWeight += w;
+                totalA += pA;
+                totalB += pB;
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-white/60 transition';
+                tr.innerHTML = `
+                    <td class="py-2.5 px-4 font-medium text-rs-anthracite">${c.name}</td>
+                    <td class="py-2 px-2 text-center">
+                        <input type="number" min="0" max="100" value="${w}" onchange="updateIMDValue(${idx}, 'weight', this.value)"
+                            class="glass-input w-16 text-center rounded-lg py-1 font-mono font-semibold text-xs">
+                    </td>
+                    <td class="py-2 px-2 text-center">
+                        <input type="number" min="1" max="5" value="${a}" onchange="updateIMDValue(${idx}, 'a', this.value)"
+                            class="glass-input w-14 text-center rounded-lg py-1 font-mono font-bold text-xs">
+                    </td>
+                    <td class="py-2 px-2 text-center font-mono font-semibold text-rs-slate">${pA.toFixed(2)}</td>
+                    <td class="py-2 px-2 text-center">
+                        <input type="number" min="1" max="5" value="${b}" onchange="updateIMDValue(${idx}, 'b', this.value)"
+                            class="glass-input w-14 text-center rounded-lg py-1 font-mono font-bold text-xs">
+                    </td>
+                    <td class="py-2 px-2 text-center font-mono font-semibold text-rs-slate">${pB.toFixed(2)}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById('imdTotalA').textContent = totalA.toFixed(2);
+            document.getElementById('imdTotalB').textContent = totalB.toFixed(2);
+            document.getElementById('imdWeightSum').textContent = `Suma de pesos: ${totalWeight}%`;
+
+            const winnerEl = document.getElementById('imdWinner');
+            if (Math.abs(totalA - totalB) < 0.005) {
+                winnerEl.textContent = 'Empate Técnico';
+            } else {
+                winnerEl.textContent = totalA > totalB ? `🏆 ${nameA}` : `🏆 ${nameB}`;
+            }
+        }
+
+        function updateIMDValue(idx, field, val) {
+            IMD_CRITERIA[idx][field] = Number(val) || 0;
+            renderIMDTable();
+        }
+
+        // ============================================================
+        // 3. TABS & TARIFF AUTOCOMPLETE
+        // ============================================================
+        function switchTab(tabId) {
+            ['hub', 'imd', 'calc', 'check'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`tabBtn-${t}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tabBtn-${tabId}`).classList.add('active');
+        }
+
+        function filterTariffDropdown() {
+            const q = document.getElementById('tariffSearch').value.trim().toLowerCase();
+            const dd = document.getElementById('tariffDropdown');
+            const matches = ARANCEL_DB.filter(item =>
+                item.desc.toLowerCase().includes(q) || item.spn.includes(q)
+            ).slice(0, 12);
+
+            if (matches.length === 0) {
+                dd.innerHTML = `<div class="p-3 text-xs text-rs-slate text-center">No se encontraron partidas para "${q}".</div>`;
+            } else {
+                dd.innerHTML = matches.map(item => `
+                    <button type="button" onclick="applyTariffItem('${item.spn}')"
+                        class="w-full text-left px-4 py-2.5 hover:bg-rs-cream/80 transition flex items-center justify-between gap-3 cursor-pointer">
+                        <div class="min-w-0">
+                            <div class="text-xs font-bold text-rs-anthracite truncate">${item.desc}</div>
+                            <div class="text-[11px] font-mono text-rs-slate">SPN: ${item.spn} · A/V: ${item.av}</div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${item.tipo === 'Fresco' ? 'bg-rs-slate/10 text-rs-slate' : 'bg-rs-coral/20 text-rs-coralDark'}">
+                            ${item.tipo}
+                        </span>
+                    </button>
+                `).join('');
+            }
+            dd.classList.remove('hidden');
+        }
+
+        function applyTariffItem(spn) {
+            const item = ARANCEL_DB.find(i => i.spn === spn);
+            if (!item) return;
+            document.getElementById('inputProducto').value = item.desc;
+            document.getElementById('inputPartida').value = item.spn;
+            document.getElementById('selectTipo').value = item.tipo;
+            document.getElementById('lblAV').textContent = item.av;
+            document.getElementById('tariffSearch').value = '';
+            document.getElementById('tariffDropdown').classList.add('hidden');
+            updateDashboard();
+            showToast(`Partida ${item.spn} aplicada`);
+        }
+
+        function selectPartidaByCode(spn, pais) {
+            document.getElementById('selectPais').value = pais;
+            applyTariffItem(spn);
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const dd = document.getElementById('tariffDropdown');
+            const inp = document.getElementById('tariffSearch');
+            if (!dd.contains(e.target) && e.target !== inp) {
+                dd.classList.add('hidden');
+            }
+        });
+
+        // ============================================================
+        // 4. DASHBOARD UPDATES & UTILITIES
+        // ============================================================
+        function sanitizePartida() {
+            const el = document.getElementById('inputPartida');
+            el.value = el.value.replace(/\D/g, '').slice(0, 10);
+        }
+
+        function updateDashboard() {
+            const producto = document.getElementById('inputProducto').value.trim() || 'Producto Agro';
+            const raw = document.getElementById('inputPartida').value.trim();
+            const spn10 = raw.padEnd(10, '0').slice(0, 10);
+            const hs6 = spn10.slice(0, 6);
+            const cap = spn10.slice(0, 2);
+            const tipo = document.getElementById('selectTipo').value;
+            const pais = document.getElementById('selectPais').value;
+
+            document.getElementById('badgeSA').textContent = hs6;
+            document.getElementById('lblHS6').textContent = hs6;
+            document.getElementById('lblCap').textContent = `Cap. ${cap}`;
+            document.getElementById('lblResumenPartida').textContent = `${spn10} (SA: ${hs6})`;
+            document.getElementById('lblResumenPais').textContent = pais;
+            document.getElementById('lblPromptProducto').textContent = producto;
+            document.getElementById('lblPromptPais').textContent = pais;
+            document.getElementById('lblTipoChecklist').textContent = tipo;
+
+            document.querySelectorAll('.js-spn10').forEach(el => el.textContent = spn10);
+            document.querySelectorAll('.js-hs6').forEach(el => el.textContent = hs6);
+
+            if (tipo === 'Fresco') {
+                document.getElementById('lblSenasaNota').textContent = 'Protocolo fitosanitario fresco';
+                document.getElementById('lblStep8Detail').textContent = 'Acopio, poscosecha y cadena de frío';
+            } else {
+                document.getElementById('lblSenasaNota').textContent = 'Inocuidad / Certificado de origen';
+                document.getElementById('lblStep8Detail').textContent = 'Procesamiento industrial, mermas y BPM';
+            }
+
+            const reg = DESTINO_DATA[pais] || DESTINO_DATA['España'];
+            document.getElementById('linkRegulacionDestino').href = reg.url;
+            document.getElementById('lblRegTitulo').textContent = reg.titulo;
+            document.getElementById('lblRegDesc').textContent = reg.desc;
+            document.getElementById('lblRegBadge').textContent = reg.badge;
+        }
+
+        function copyToClipboard(text, message) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(message);
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function copyPestelPrompt() {
+            const producto = document.getElementById('inputProducto').value.trim() || 'Producto Agro';
+            const partida = document.getElementById('inputPartida').value.trim() || '0810905000';
+            const tipo = document.getElementById('selectTipo').value;
+            const pais = document.getElementById('selectPais').value;
+            const prompt = `Actúa como consultor senior de RS ECONOMICS en agroexportación. Elabora una matriz PESTEL ejecutiva (Político, Económico, Social, Tecnológico, Ecológico y Legal) para exportar "${producto}" (Partida: ${partida}, categoría: ${tipo}) desde Perú hacia "${pais}".\n\nFormato tabla: Variable | Tendencia | Descripción breve | Oportunidad | Riesgo/Barrera (incluye LMRs, EUDR, huella de carbono, certificaciones y requisitos sanitarios).`;
+            copyToClipboard(prompt, 'Prompt PESTEL copiado');
+        }
+
+        function copyPartida() {
+            const partida = document.getElementById('inputPartida').value.trim() || '0810905000';
+            copyToClipboard(partida, `Partida ${partida} copiada`);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        // ============================================================
+        // 5. SEGMENTED DEMAND & GAP CALCULATOR
+        // ============================================================
+        function calculateGap() {
+            const pobPot = parseFloat(document.getElementById('calcPobPot').value) || 0;
+            const edadPct = (parseFloat(document.getElementById('calcEdadPct').value) || 0) / 100;
+            const nsePct = (parseFloat(document.getElementById('calcNsePct').value) || 0) / 100;
+            const consumo = parseFloat(document.getElementById('calcConsumo').value) || 0;
+            const oferta = parseFloat(document.getElementById('calcOferta').value) || 0;
+            const part = (parseFloat(document.getElementById('calcPart').value) || 0) / 100;
+
+            const pobEfec = Math.round(pobPot * edadPct * nsePct);
+            const demandaTon = (pobEfec * consumo) / 1000;
+            const brechaTon = Math.max(0, demandaTon - oferta);
+            const metaTon = brechaTon * part;
+
+            document.getElementById('resPobEfec').textContent = pobEfec.toLocaleString('es-PE');
+            document.getElementById('resDemanda').textContent = `${demandaTon.toLocaleString('es-PE', { maximumFractionDigits: 1 })} t`;
+            document.getElementById('resBrecha').textContent = `${brechaTon.toLocaleString('es-PE', { maximumFractionDigits: 1 })} t`;
+            document.getElementById('resMeta').textContent = `${metaTon.toLocaleString('es-PE', { maximumFractionDigits: 1 })} t`;
+        }
+
+        // ============================================================
+        // 6. PERSISTENT CHECKLIST (localStorage)
+        // ============================================================
+        const STORAGE_KEY = 'rs_economics_agro_checklist_v1';
+
+        function loadChecklist() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+                document.querySelectorAll('.task-check').forEach(cb => {
+                    cb.checked = !!saved[cb.dataset.id];
+                });
+            } catch (e) {}
+            updateProgressUI();
+        }
+
+        function saveAndUpdateProgress() {
+            const state = {};
+            document.querySelectorAll('.task-check').forEach(cb => {
+                state[cb.dataset.id] = cb.checked;
+            });
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+            updateProgressUI();
+        }
+
+        function updateProgressUI() {
+            const checks = document.querySelectorAll('.task-check');
+            const total = checks.length;
+            let done = 0;
+            checks.forEach(c => { if (c.checked) done++; });
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressText').textContent = `${pct}% (${done}/${total})`;
+            document.getElementById('navProgressPct').textContent = `${pct}%`;
+        }
+
+        function resetProgress() {
+            document.querySelectorAll('.task-check').forEach(c => c.checked = false);
+            saveAndUpdateProgress();
+            showToast('Checklist reiniciado');
+        }
+
+        // Initialize on load
+        window.onload = function () {
+            updateDashboard();
+            renderIMDTable();
+            calculateGap();
+            loadChecklist();
+        };
+    </script>
+</body>
+</html>
